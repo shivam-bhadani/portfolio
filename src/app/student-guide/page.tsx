@@ -101,7 +101,7 @@ export default function StudentGuidePage() {
         </ol>
       </section>
 
-      <section aria-labelledby="all-title" className="mt-12">
+      <section aria-labelledby="all-title" className="mt-10">
         <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h2 id="all-title" className="text-lg font-semibold">
             All posts

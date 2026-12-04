@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Emphasis } from "@/components/Emphasis";
 import { PageShell } from "@/components/PageShell";
 import { Period } from "@/components/Period";
-import { Table, Td, Th } from "@/components/Table";
 import { companyPeriod, experiences, type Role } from "@/data/experiences";
-import { formatMonth } from "@/lib/dates";
 import { cx } from "@/lib/cx";
 
 export const metadata: Metadata = {
@@ -15,7 +13,7 @@ export const metadata: Metadata = {
 
 function WorkList({ work }: { work: string[] }) {
   return (
-    <ul className="flex max-w-[80ch] list-disc flex-col gap-1.5 pl-4.5 marker:text-muted">
+    <ul className="flex list-disc flex-col gap-1.5 pl-4.5 marker:text-muted">
       {work.map((item) => (
         <li key={item}>
           <Emphasis text={item} />
@@ -37,8 +35,8 @@ function RoleTimeline({ roles }: { roles: Role[] }) {
               aria-hidden="true"
               className={cx("absolute top-1.75 left-0 size-1.75", current ? "bg-ink" : "border border-ink bg-paper")}
             />
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-              <h3 className="text-base font-semibold">{role.title}</h3>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              <h3 className="text-md font-semibold">{role.title}</h3>
               <span className="text-xs text-muted tabular-nums">
                 <Period start={role.start} end={role.end} />
               </span>
@@ -56,70 +54,63 @@ function RoleTimeline({ roles }: { roles: Role[] }) {
 export default function ExperiencePage() {
   return (
     <PageShell current="experience">
-      <h1 className="text-xl font-semibold">Experience</h1>
-      <p className="mt-1.5 max-w-prose text-md text-muted">
-        Engineering work across food delivery, fintech, e-commerce and developer tools.
-      </p>
-
-      <div className="mt-6">
-        <Table minWidth={520} label="Experience summary">
-          <thead>
-            <tr>
-              <Th>Company</Th>
-              <Th>Role</Th>
-              <Th align="right">Period</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {experiences.flatMap((experience) =>
-              experience.roles.map((role, index) => (
-                <tr key={`${experience.id}-${role.title}`}>
-                  {index === 0 ? (
-                    <Td rowSpan={experience.roles.length} className="font-medium">
-                      <a href={`#${experience.id}`}>{experience.company}</a>
-                    </Td>
-                  ) : null}
-                  <Td>
-                    {role.title}
-                    {experience.roles[index + 1] ? (
-                      <span className="ml-2 text-xs text-muted">
-                        Promoted <time dateTime={role.start}>{formatMonth(role.start)}</time>
-                      </span>
-                    ) : null}
-                  </Td>
-                  {index === 0 ? (
-                    <Td rowSpan={experience.roles.length} align="right" className="text-xs whitespace-nowrap">
-                      <Period {...companyPeriod(experience)} />
-                    </Td>
-                  ) : null}
-                </tr>
-              )),
-            )}
-          </tbody>
-        </Table>
+      <div className="border-b border-rule pb-9">
+        <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">Experience</p>
+        <h1 className="mt-2 max-w-[32ch] text-2xl font-semibold">From intern to SDE 2 at Zomato.</h1>
+        <p className="mt-5 max-w-prose text-md">
+          Engineering work across food delivery, fintech, e-commerce and developer tools.
+        </p>
       </div>
 
-      <div className="mt-10 flex flex-col gap-10">
-        {experiences.map((experience) => {
-          const period = companyPeriod(experience);
-          const single = experience.roles.length === 1;
-          return (
-            <section key={experience.id} id={experience.id} aria-labelledby={`${experience.id}-title`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-ink pb-2">
-                <h2 id={`${experience.id}-title`} className="text-md font-semibold">
-                  {experience.company}
-                  {single ? <span className="font-normal text-muted"> · {experience.roles[0].title}</span> : null}
-                </h2>
-                <span className="text-xs text-muted tabular-nums">
-                  <Period start={period.start} end={period.end} />
-                </span>
-              </div>
-              <div className="pt-3">
-                {single ? <WorkList work={experience.roles[0].work} /> : <RoleTimeline roles={experience.roles} />}
-              </div>
-            </section>
-          );
-        })}
+      <div className="mt-9 grid items-start gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,1fr)_260px]">
+        <nav aria-label="Companies" className="border-t border-ink pt-2.5 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1">
+          <p className="mb-1 text-xs font-medium text-muted">Companies</p>
+          <ol>
+            {experiences.map((experience) => {
+              const period = companyPeriod(experience);
+              const roles = experience.roles.map((role) => role.title).reverse();
+              return (
+                <li key={experience.id} className="border-b border-rule last:border-b-0">
+                  <a
+                    href={`#${experience.id}`}
+                    className="flex flex-col gap-0.5 py-2.5 text-ink hover:text-ink hover:no-underline"
+                  >
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="min-w-0 font-semibold text-link">{experience.company}</span>
+                      <span className="shrink-0 text-xs text-muted tabular-nums">
+                        <Period start={period.start} end={period.end} />
+                      </span>
+                    </span>
+                    <span className="text-sm text-muted">{roles.join(" → ")}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+
+        <div className="flex min-w-0 flex-col gap-10 lg:col-start-1 lg:row-start-1">
+          {experiences.map((experience) => {
+            const period = companyPeriod(experience);
+            const single = experience.roles.length === 1;
+            return (
+              <section key={experience.id} id={experience.id} aria-labelledby={`${experience.id}-title`}>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-ink pb-2">
+                  <h2 id={`${experience.id}-title`} className="text-lg font-semibold">
+                    {experience.company}
+                    {single ? <span className="font-normal text-muted"> · {experience.roles[0].title}</span> : null}
+                  </h2>
+                  <span className="text-xs text-muted tabular-nums">
+                    <Period start={period.start} end={period.end} />
+                  </span>
+                </div>
+                <div className="pt-3">
+                  {single ? <WorkList work={experience.roles[0].work} /> : <RoleTimeline roles={experience.roles} />}
+                </div>
+              </section>
+            );
+          })}
+        </div>
       </div>
     </PageShell>
   );

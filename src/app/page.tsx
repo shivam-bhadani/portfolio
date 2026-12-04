@@ -118,7 +118,7 @@ export default function Home() {
             </ul>
           </div>
         </div>
-        <Block title="At a glance" meta="Now" className="flex-[1_1_320px]">
+        <Block title="At a glance" className="flex-[1_1_320px]">
           <dl className="text-sm">
             {facts.map((fact) => (
               <div key={fact.label} className="flex gap-4 border-b border-rule px-3 py-2.5 last:border-b-0">
@@ -301,7 +301,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SayHello className="mt-12" />
+      <SayHello className="mt-10" />
     </PageShell>
   );
 }

@@ -200,7 +200,7 @@ export default function ContactPage() {
         </ul>
       </section>
 
-      <Notice label="Student?" className="mt-8">
+      <Notice label="Student?" className="mt-10">
         For placement prep, the <Link href="/student-guide">student guide</Link> may already answer your question. If
         not, DM me on X.
       </Notice>
