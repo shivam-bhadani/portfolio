@@ -23,7 +23,13 @@ export async function generateMetadata({ params }: PageProps<"/student-guide/[sl
     title: post.title,
     description: post.description,
     alternates: { canonical: `/student-guide/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.description, url: `/student-guide/${post.slug}` },
+    openGraph: {
+      type: "article",
+      siteName: "Shivam Bhadani",
+      title: post.title,
+      description: post.description,
+      url: `/student-guide/${post.slug}`,
+    },
   };
 }
 
