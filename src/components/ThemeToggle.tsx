@@ -1,6 +1,6 @@
 "use client";
 
-const icon = "size-[18px] fill-none stroke-current stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]";
+const icon = "size-4.5 fill-none stroke-current stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]";
 
 export function ThemeToggle() {
   function toggle() {
