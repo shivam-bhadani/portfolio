@@ -238,7 +238,7 @@ export default function Home() {
             </ExternalLink>
           }
         />
-        <div className="grid border-t border-ink lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid border-t border-b border-t-ink border-b-rule lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <article className="flex flex-col gap-2.5 border-b border-rule bg-wash p-5 lg:border-b-0">
             <p className="font-mono text-xs text-muted">Start here · {featuredArticle.topic}</p>
             <h3 className="text-lg font-semibold">
@@ -261,9 +261,9 @@ export default function Home() {
               </ButtonLink>
             </div>
           </article>
-          <ul className="lg:pl-6">
+          <ul className="flex flex-col lg:pl-6">
             {articles.map((article) => (
-              <li key={article.url} className="border-b border-rule py-3 last:border-b-0">
+              <li key={article.url} className="flex flex-col justify-center border-b border-rule py-3 last:border-b-0 lg:flex-1 lg:py-5">
                 <p className="font-mono text-xs text-muted">{article.topic}</p>
                 <ExternalLink href={article.url} className="mt-0.5 inline-block font-medium">
                   {article.title} <span aria-hidden="true">↗</span>
