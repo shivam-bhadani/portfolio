@@ -44,13 +44,16 @@ const bestCodeforces = contestResults
   .filter((result) => result.contest.startsWith("Codeforces"))
   .reduce((best, result) => (result.globalRank < best.globalRank ? result : best));
 
-const stats: Array<{ value: string; icon: SocialName; label: string }> = [
+const codeforcesUrl = ratings.find((rating) => rating.platform === "Codeforces")?.url;
+
+const stats: Array<{ value: string; icon: SocialName; label: string; url?: string }> = [
   ...ratings.map((rating) => ({
     value: rating.maxRating.toString(),
     icon: platformIcons[rating.platform],
     label: `${rating.platform} · ${rating.title}`,
+    url: rating.url,
   })),
-  { value: `#${bestCodeforces.globalRank}`, icon: "codeforces", label: "Best Codeforces global rank" },
+  { value: `#${bestCodeforces.globalRank}`, icon: "codeforces", label: "Best Codeforces global rank", url: codeforcesUrl },
 ];
 
 function SectionHeading({
@@ -208,15 +211,39 @@ export default function Home() {
         <section aria-labelledby="cp-title" className="min-w-0 flex-[1_1_300px]">
           <SectionHeading id="cp-title" title="Competitive programming" />
           <ul className="grid grid-cols-2 gap-px border border-rule bg-rule">
-            {stats.map((stat) => (
-              <li key={stat.label} className="flex flex-col gap-1 bg-paper p-3.5">
-                <span className="flex items-center gap-2">
-                  <SocialIcon name={stat.icon} className="size-4 shrink-0 text-ink-soft" />
-                  <span className="text-xl font-semibold tabular-nums">{stat.value}</span>
-                </span>
-                <span className="text-xs text-muted">{stat.label}</span>
-              </li>
-            ))}
+            {stats.map((stat) => {
+              const content = (
+                <>
+                  <span className="flex items-center gap-2">
+                    <SocialIcon name={stat.icon} className="size-4 shrink-0 text-ink-soft" />
+                    <span className="text-xl font-semibold tabular-nums">{stat.value}</span>
+                    {stat.url ? (
+                      <span
+                        aria-hidden="true"
+                        className="ml-auto self-start text-muted transition-transform group-hover/stat:translate-x-0.5 group-hover/stat:-translate-y-0.5 group-hover/stat:text-ink"
+                      >
+                        ↗
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="text-xs text-muted">{stat.label}</span>
+                </>
+              );
+              return (
+                <li key={stat.label} className="flex bg-paper">
+                  {stat.url ? (
+                    <ExternalLink
+                      href={stat.url}
+                      className="group/stat flex w-full flex-col gap-1 p-3.5 text-ink hover:bg-wash hover:text-ink hover:no-underline"
+                    >
+                      {content}
+                    </ExternalLink>
+                  ) : (
+                    <div className="flex w-full flex-col gap-1 p-3.5">{content}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-3 flex flex-wrap gap-x-3 text-sm text-muted">
             Max ratings on each platform.

@@ -2,9 +2,9 @@ export type Rating = { platform: string; title: string; maxRating: number; url?:
 export type ContestResult = { contest: string; globalRank: number; note?: string };
 
 export const ratings: Rating[] = [
-  { platform: "Codeforces", title: "Expert", maxRating: 1766 },
-  { platform: "CodeChef", title: "5 star", maxRating: 2029 },
-  { platform: "LeetCode", title: "Guardian", maxRating: 2315 },
+  { platform: "Codeforces", title: "Expert", maxRating: 1766, url: "https://codeforces.com/profile/shivambhadani_" },
+  { platform: "CodeChef", title: "5 star", maxRating: 2029, url: "https://www.codechef.com/users/shivambhadani" },
+  { platform: "LeetCode", title: "Guardian", maxRating: 2315, url: "https://leetcode.com/u/shivambhadani/" },
 ];
 
 export const contestResults: ContestResult[] = [
