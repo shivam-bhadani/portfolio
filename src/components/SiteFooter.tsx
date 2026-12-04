@@ -6,6 +6,7 @@ const links: Array<{ name: SocialName; label: string; href: string }> = [
   { name: "github", label: "GitHub", href: site.github },
   { name: "linkedin", label: "LinkedIn", href: site.linkedin },
   { name: "x", label: "X", href: site.x },
+  { name: "instagram", label: "Instagram", href: site.instagram },
 ];
 
 export function SiteFooter() {
