@@ -88,7 +88,7 @@ export default function Home() {
           </p>
           <h1 className="mt-2 text-2xl font-semibold">{site.name}</h1>
           <p className="mt-4 max-w-[46ch] text-lg">
-            A generalist engineer at Zomato, working across backend, frontend, infrastructure and AI.
+            A software engineer at Zomato, working across backend, frontend, infrastructure and AI.
           </p>
           <p className="mt-3 max-w-prose text-md text-muted">
             IIT Kanpur graduate and Codeforces Expert. I like making large systems fast, reliable and cheaper to run. In
