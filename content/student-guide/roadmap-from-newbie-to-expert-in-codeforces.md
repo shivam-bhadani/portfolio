@@ -1,6 +1,6 @@
 ---
 title: "Roadmap from newbie to expert on Codeforces"
-order: 7
+order: 11
 topic: "Competitive programming"
 description: "A rating-by-rating Codeforces roadmap from 800 to Expert, with the topics to learn at each stage and resources for each."
 ---

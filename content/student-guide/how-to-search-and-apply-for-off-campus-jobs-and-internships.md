@@ -1,6 +1,6 @@
 ---
 title: "How to search and apply for off-campus jobs and internships"
-order: 2
+order: 3
 topic: "Job search"
 description: "Where to find off-campus openings, how referrals and cold emails work, and which hackathons and job sites to use."
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Some tips to ace your DSA interviews"
-order: 6
+order: 2
 topic: "Interviews"
 description: "Seven habits for DSA interviews: readable code, small functions, asking for hints, explaining as you write, and skipping brute force."
 ---
