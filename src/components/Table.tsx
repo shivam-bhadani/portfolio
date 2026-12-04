@@ -38,7 +38,7 @@ export function Td({ align = "left", className, ...props }: Align & ComponentPro
   return (
     <td
       className={cx(
-        "border-b border-rule px-3 py-[7px] align-top break-words",
+        "border-b border-rule px-3 py-1.75 align-top wrap-break-word",
         align === "right" && "text-right tabular-nums",
         className,
       )}
