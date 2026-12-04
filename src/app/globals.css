@@ -44,6 +44,8 @@
   --text-lg--line-height: 28px;
   --text-xl: 24px;
   --text-xl--line-height: 32px;
+  --text-2xl: 32px;
+  --text-2xl--line-height: 40px;
 
   --container-page: 1120px;
   --container-prose: 72ch;
