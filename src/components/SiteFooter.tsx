@@ -1,3 +1,4 @@
+import { newTabLabel, newTabProps } from "@/lib/links";
 import { site } from "@/lib/site";
 import { SocialIcon, type SocialName } from "./SocialIcons";
 
@@ -17,7 +18,8 @@ export function SiteFooter() {
             <li key={link.name}>
               <a
                 href={link.href}
-                aria-label={link.label}
+                {...newTabProps}
+                aria-label={`${link.label} (${newTabLabel})`}
                 title={link.label}
                 className="inline-flex size-8 items-center justify-center text-muted hover:text-ink"
               >
