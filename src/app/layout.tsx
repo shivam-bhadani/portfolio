@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   },
   description:
     "Software Development Engineer 2 at Zomato. A generalist engineer across backend, frontend, infrastructure and AI. Codeforces Expert.",
+  openGraph: { type: "website", siteName: "Shivam Bhadani", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
