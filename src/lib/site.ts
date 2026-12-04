@@ -6,6 +6,7 @@ export const site = {
   github: "https://github.com/shivam-bhadani",
   linkedin: "https://www.linkedin.com/in/shivambhadani/",
   x: "https://x.com/shivambhadani_",
+  instagram: "https://www.instagram.com/shivambhadani_/",
   anilist: "https://anilist.co/user/shivambhadani/animelist",
 };
 
