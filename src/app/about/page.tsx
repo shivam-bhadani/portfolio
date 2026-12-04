@@ -49,18 +49,20 @@ const platformIcons: Record<string, SocialName> = {
   LeetCode: "leetcode",
 };
 
-const stats: Array<{ value: string; icon?: SocialName; label: string; detail: string }> = [
+const stats: Array<{ value: string; icon?: SocialName; label: string; detail: string; url?: string }> = [
   ...ratings.map((rating) => ({
     value: rating.maxRating.toString(),
     icon: platformIcons[rating.platform],
     label: `${rating.platform} max rating`,
     detail: rating.title,
+    url: rating.url,
   })),
   {
     value: `#${bestCodeforces.globalRank}`,
     icon: platformIcons.Codeforces,
     label: "Codeforces best global rank",
     detail: bestCodeforces.contest.replace(/^Codeforces /, ""),
+    url: ratings.find((rating) => rating.platform === "Codeforces")?.url,
   },
 ];
 
@@ -141,7 +143,14 @@ export default function AboutPage() {
               <dt className="flex items-start gap-1.5 text-xs text-muted">
                 {stat.icon ? <SocialIcon name={stat.icon} className="size-4 shrink-0 text-ink-soft" /> : null}
                 <span>
-                  {stat.label} · <span className="text-ink-soft">{stat.detail}</span>
+                  {stat.url ? (
+                    <ExternalLink href={stat.url}>
+                      {stat.label} <span aria-hidden="true">↗</span>
+                    </ExternalLink>
+                  ) : (
+                    stat.label
+                  )}{" "}
+                  · <span className="text-ink-soft">{stat.detail}</span>
                 </span>
               </dt>
               <dd className="font-mono text-2xl font-semibold tabular-nums">{stat.value}</dd>
