@@ -1,6 +1,6 @@
 ---
 title: "How to revise DSA for interviews in a short time"
-order: 12
+order: 10
 topic: "DSA"
 description: "Why InterviewBit is the fastest way to revise DSA before interviews."
 ---

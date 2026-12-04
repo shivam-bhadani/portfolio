@@ -1,6 +1,6 @@
 ---
 title: "Wasted 2-3 years of college? DSA or dev in the time left"
-order: 11
+order: 9
 topic: "DSA"
 description: "What to focus on with limited time before placements: basic DSA first, then CP or development depending on your college."
 ---

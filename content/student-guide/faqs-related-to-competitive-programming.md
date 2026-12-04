@@ -1,6 +1,6 @@
 ---
 title: "FAQs about competitive programming"
-order: 8
+order: 12
 topic: "Competitive programming"
 description: "Short answers to common competitive programming questions: platforms, prerequisites, practice, contests, maths and LeetCode."
 ---

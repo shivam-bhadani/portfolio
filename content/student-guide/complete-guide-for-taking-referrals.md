@@ -1,6 +1,6 @@
 ---
 title: "How to ask for a referral: templates and mistakes to avoid"
-order: 5
+order: 6
 topic: "Job search"
 description: "A referral message template that employees can copy straight into their portal, and the mistakes that get requests ignored."
 ---

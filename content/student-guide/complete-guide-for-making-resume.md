@@ -1,6 +1,6 @@
 ---
 title: "A complete guide to making a resume for software roles"
-order: 4
+order: 5
 topic: "Job search"
 description: "A one-page resume for software roles, section by section: education, experience, projects, achievements and skills."
 ---

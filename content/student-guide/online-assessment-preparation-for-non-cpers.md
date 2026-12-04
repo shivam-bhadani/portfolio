@@ -1,6 +1,6 @@
 ---
 title: "Online assessment prep if you are not a competitive programmer"
-order: 9
+order: 7
 topic: "DSA"
 description: "How to prepare for coding online assessments without a Codeforces background: past OA problems and regular LeetCode contests."
 ---

@@ -1,6 +1,6 @@
 ---
 title: "What is the best way to use LeetCode?"
-order: 10
+order: 8
 topic: "DSA"
 description: "Concrete LeetCode targets: 100 to 150 hards solved without hints, and four out of four problems in most contests."
 ---
