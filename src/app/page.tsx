@@ -1,13 +1,8 @@
-import Hero from "@/components/Hero";
-import RecentBlogs from "@/components/RecentBlogs";
-
 export default function Home() {
   return (
-    <div>
-      <Hero />
-      <div className="w-[1200px] max-w-[90%] mx-auto">
-        <RecentBlogs />
-      </div>
-    </div>
+    <main>
+      <h1>Shivam Bhadani</h1>
+      <p>Redesign in progress.</p>
+    </main>
   );
 }
