@@ -11,4 +11,4 @@ I like it more than any sheet. It has the most curated list of questions.
 
 It has tight constraints also. So, only optimised code passes.
 
-Link: [Click Here](https://www.interviewbit.com/courses/programming/)
+[InterviewBit programming course](https://www.interviewbit.com/courses/programming/)

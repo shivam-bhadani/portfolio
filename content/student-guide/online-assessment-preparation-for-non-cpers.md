@@ -15,4 +15,4 @@ The best thing you can do is practice past OA problems which is available on [th
 
 Along with it, give every leetcode weekly and biweekly contest. You can also give virtual contests.
 
-[Click Here](/student-guide/best-way-to-use-leetcode) to know, how to use leetcode efficiently.
+Read [how to use LeetCode efficiently](/student-guide/best-way-to-use-leetcode).

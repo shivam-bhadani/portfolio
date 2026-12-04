@@ -11,7 +11,7 @@ A good website to make resume is [overleaf](https://overleaf.com)
 
 Choose a simple resume template. Avoid using colourful ones.
 
-This is a good template but you are free to choose any template of your choice: [Click Here](https://www.overleaf.com/latex/templates/faangpath-simple-template/npsfpdqnxmbc)
+This is a good template but you are free to choose any template of your choice: [FAANGPath resume template on Overleaf](https://www.overleaf.com/latex/templates/faangpath-simple-template/npsfpdqnxmbc)
 
 These are the major sections of resume in sequence:
 
