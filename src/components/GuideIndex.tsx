@@ -91,7 +91,7 @@ export function GuideList({ posts, items }: { posts: PostMeta[]; items: TopicInf
       <p aria-live="polite" className="mt-4 text-sm text-muted">
         Showing {shown} of {posts.length} posts
       </p>
-      <div className="mt-2 flex flex-col gap-7">
+      <div className="mt-6 flex flex-col gap-7">
         {groups.map((group) => (
           <section key={group.topic} aria-labelledby={`topic-${topicSlug(group.topic)}`}>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-ink pb-2">

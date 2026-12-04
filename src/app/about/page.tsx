@@ -244,7 +244,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <SayHello className="mt-12" />
+      <SayHello className="mt-10" />
     </PageShell>
   );
 }
