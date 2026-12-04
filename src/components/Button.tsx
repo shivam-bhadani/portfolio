@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { cx } from "@/lib/cx";
+import { isExternal } from "@/lib/links";
+import { ExternalLink } from "./ExternalLink";
 
 type Variant = "primary" | "outline";
 type Size = "sm" | "md";
@@ -28,6 +30,9 @@ type ButtonLinkProps = Style & Omit<ComponentPropsWithoutRef<"a">, "href"> & { h
 
 export function ButtonLink({ variant, size, className, href, ...props }: ButtonLinkProps) {
   const classes = cx(buttonClass({ variant, size }), className);
+  if (isExternal(href)) {
+    return <ExternalLink href={href} className={classes} {...props} />;
+  }
   if (/^(https?:|mailto:|#)/.test(href)) {
     return <a href={href} className={classes} {...props} />;
   }

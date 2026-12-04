@@ -7,6 +7,7 @@ import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { isExternal, newTabLabel, newTabProps } from "./links";
 
 export type Topic = "Interviews" | "Job search" | "DSA" | "Competitive programming";
 
@@ -62,6 +63,27 @@ function numberHeadings() {
   };
 }
 
+function externalLinks() {
+  const visit = (node: Root | Element) => {
+    for (const child of node.children) {
+      if (!isElement(child)) continue;
+      const href = child.properties.href;
+      if (child.tagName === "a" && typeof href === "string" && isExternal(href)) {
+        child.properties.target = newTabProps.target;
+        child.properties.rel = newTabProps.rel.split(" ");
+        child.children.push({
+          type: "element",
+          tagName: "span",
+          properties: { className: ["sr-only"] },
+          children: [{ type: "text", value: ` (${newTabLabel})` }],
+        });
+      }
+      visit(child);
+    }
+  };
+  return () => visit;
+}
+
 function collectToc(toc: TocEntry[]) {
   return () => (tree: Root) => {
     for (const node of tree.children) {
@@ -86,6 +108,7 @@ function render(markdown: string) {
     .use(rehypeSlug)
     .use(numberHeadings)
     .use(collectToc(toc))
+    .use(externalLinks())
     .use(rehypeStringify)
     .processSync(markdown)
     .toString();
