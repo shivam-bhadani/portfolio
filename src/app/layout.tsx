@@ -1,16 +1,45 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { plexMono, plexSans, plexSansItalic } from "./fonts";
 import "./globals.css";
 
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
 export const metadata: Metadata = {
-  title: "Shivam Bhadani",
-  description: "Software developer. Writing on system design, DevOps and the student job hunt.",
+  metadataBase: new URL("https://www.shivambhadani.com"),
+  title: {
+    default: "Shivam Bhadani",
+    template: "%s · Shivam Bhadani",
+  },
+  description:
+    "Software Development Engineer 2 at Zomato. A generalist engineer across backend, frontend, infrastructure and AI. Codeforces Expert.",
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1e1e1e" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plexSans.variable} ${plexSansItalic.variable} ${plexMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
+        <a
+          href="#main"
+          className="sr-only z-10 border border-ink bg-paper px-3 py-1.5 text-sm text-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-4"
+        >
+          Skip to content
+        </a>
         {children}
         <Analytics />
       </body>
