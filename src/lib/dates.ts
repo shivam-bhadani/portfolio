@@ -21,3 +21,8 @@ export function formatLength(totalMonths: number) {
   if (years === 0) return `${months} mo`;
   return months === 0 ? `${years} yr` : `${years} yr ${months} mo`;
 }
+
+export function roleMonths(role: { start: string; end?: string }, newer?: { start: string }) {
+  const overlap = newer && role.end === newer.start ? 1 : 0;
+  return monthsBetween(role.start, role.end) - overlap;
+}
