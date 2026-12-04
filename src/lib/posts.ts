@@ -8,10 +8,9 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { isExternal, newTabLabel, newTabProps } from "./links";
+import { topics, type Topic } from "./topics";
 
-export type Topic = "Interviews" | "Job search" | "DSA" | "Competitive programming";
-
-export const topics: Topic[] = ["Interviews", "Job search", "DSA", "Competitive programming"];
+export { topics, topicSlug, type Topic } from "./topics";
 
 export type PostMeta = {
   slug: string;
