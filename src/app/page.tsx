@@ -245,7 +245,17 @@ export default function Home() {
               <ExternalLink href={featuredArticle.url}>{featuredArticle.title}</ExternalLink>
             </h3>
             <p className="text-sm text-muted">{featuredArticle.summary}</p>
-            <div className="mt-2 lg:mt-auto lg:pt-3">
+            <div className="mt-2">
+              <p className="text-xs font-medium text-muted">Covers {featuredArticle.sections} sections, including</p>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {featuredArticle.covers.map((topic) => (
+                  <li key={topic} className="border border-rule bg-paper px-2 py-0.5 text-xs text-ink-soft">
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-3 lg:mt-auto lg:pt-3">
               <ButtonLink href={featuredArticle.url} variant="primary">
                 Read the article <span aria-hidden="true">↗</span>
               </ButtonLink>
