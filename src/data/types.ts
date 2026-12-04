@@ -1,21 +1,6 @@
-import { StaticImageData } from "next/image";
-
 export interface IStudentGuideBlogMetaData {
   title: string;
   slug: string;
-}
-
-export interface INavItem {
-  name: string;
-  link: string;
-}
-
-export interface IProject {
-  title: string;
-  description: string;
-  thumbnail: string | StaticImageData;
-  githubLink: string;
-  demoLink?: string;
 }
 
 export interface IExperience {
@@ -28,6 +13,5 @@ export interface IExperience {
 
 export interface IRecentBlog {
   title: string;
-  thumbnail: string | StaticImageData;
-  link: string
+  link: string;
 }
