@@ -9,7 +9,7 @@ I attached all the resources which I found useful during my preparation.
 
 Learn C++ and STL.
 
-For STL: [click here](https://www.youtube.com/playlist?list=PLauivoElc3gh3RCiQA82MDI-gJfXQQVnn)
+[STL video playlist](https://www.youtube.com/playlist?list=PLauivoElc3gh3RCiQA82MDI-gJfXQQVnn)
 
 Don't learn Data Structure or Algorithm now.
 
@@ -49,7 +49,7 @@ After 1600 learn these:
 - Bitmask DP: [Playlist Link](https://www.youtube.com/playlist?list=PLb3g_Z8nEv1icFNrtZqByO1CrWVHLlO5g)
 - Digit DP: [Playlist Link](https://www.youtube.com/playlist?list=PLb3g_Z8nEv1hB69JL9K7KfEyK8iQNj9nX)
 - Binary Lifting: [Video Link](https://www.youtube.com/watch?v=WXMnRa3NkTQ)
-- Solve Tree and Graph problems from CSES problemset. You can get solution [here](https://github.com/shivam-bhadani/Competitive-Programming/tree/master/CSES)
+- Solve Tree and Graph problems from CSES problemset. [My CSES solutions on GitHub](https://github.com/shivam-bhadani/Competitive-Programming/tree/master/CSES)
 
 Codeforces has so many ad-hoc and constructive algo problems. To become good at them, practice is the only way. There is no particular resource or trick to solve those problems. Just do more and more practice to become good at them.
 

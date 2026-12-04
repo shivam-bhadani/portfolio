@@ -62,7 +62,7 @@ export default function ExperiencePage() {
       </p>
 
       <div className="mt-6">
-        <Table minWidth={520}>
+        <Table minWidth={520} label="Experience summary">
           <thead>
             <tr>
               <Th>Company</Th>
