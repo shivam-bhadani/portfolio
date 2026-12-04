@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Block } from "@/components/Block";
 import { ButtonLink } from "@/components/Button";
-import { CopyButton } from "@/components/CopyButton";
 import { ExternalLink } from "@/components/ExternalLink";
 import { PageShell } from "@/components/PageShell";
+import { SayHello } from "@/components/SayHello";
 import { SocialIcon, type SocialName } from "@/components/SocialIcons";
 import { Table, Td, Th } from "@/components/Table";
 import { areas } from "@/data/areas";
@@ -235,39 +235,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section
-        aria-labelledby="contact-title"
-        className="mt-12 flex flex-wrap items-end gap-x-12 gap-y-6 border-t border-ink pt-8"
-      >
-        <div className="min-w-0 flex-[999_1_420px]">
-          <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">Contact</p>
-          <h2 id="contact-title" className="mt-2 text-xl font-semibold">
-            Say hello
-          </h2>
-          <p className="mt-1.5 max-w-prose text-md text-muted">
-            Email is the fastest way to reach me. For anything longer, the contact page has every way to get in touch.
-          </p>
-        </div>
-        <div className="min-w-0 flex-[1_1_360px]">
-          <a href={`mailto:${site.email}`} className="text-lg font-medium wrap-anywhere">
-            {site.email}
-          </a>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <ButtonLink href={`mailto:${site.email}`} variant="primary" size="md">
-              Email me
-            </ButtonLink>
-            <CopyButton
-              value={site.email}
-              label="Copy email"
-              copiedMessage="Email address is on your clipboard."
-              size="md"
-            />
-            <ButtonLink href="/contact" size="md">
-              Contact page
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <SayHello className="mt-12" />
     </PageShell>
   );
 }

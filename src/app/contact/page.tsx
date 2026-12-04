@@ -7,6 +7,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { ExternalLink } from "@/components/ExternalLink";
 import { LocalTime } from "@/components/LocalTime";
 import { Notice } from "@/components/Notice";
+import { MailIcon } from "@/components/MailIcon";
 import { PageShell } from "@/components/PageShell";
 import { SocialIcon, type SocialName } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
@@ -57,24 +58,6 @@ function SectionHeading({ id, title, meta }: { id: string; title: string; meta?:
       </h2>
       {meta ? <p className="text-muted">{meta}</p> : null}
     </div>
-  );
-}
-
-function MailIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinejoin="round"
-    >
-      <rect x="3" y="5" width="18" height="14" />
-      <path d="m3 6 9 7 9-7" />
-    </svg>
   );
 }
 
