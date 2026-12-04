@@ -1,9 +1,54 @@
-export type Area = { area: string; examples: string };
+export type Area = { area: string; focus: string[] };
 
 export const areas: Area[] = [
-  { area: "Backend", examples: "APIs, payments, reporting and caching for fintech and e-commerce" },
-  { area: "Frontend", examples: "Web apps, landing pages and a 3D-avatar chatbot" },
-  { area: "Infrastructure", examples: "Containers, deployments and cloud services" },
-  { area: "Algorithms", examples: "Competitive programming, Codeforces Expert" },
-  { area: "AI", examples: "An area I’m interested in and exploring" },
+  {
+    area: "Backend",
+    focus: [
+      "Distributed systems design",
+      "Consistency, replication and partitioning",
+      "Concurrency control and idempotent APIs",
+      "Event streaming and async processing",
+      "Query optimisation and indexing strategy",
+    ],
+  },
+  {
+    area: "Frontend",
+    focus: [
+      "Rendering performance and Core Web Vitals",
+      "State management architecture",
+      "Server-side rendering and streaming",
+      "Real-time interfaces",
+      "Accessible, scalable design systems",
+    ],
+  },
+  {
+    area: "Infrastructure",
+    focus: [
+      "Container orchestration and autoscaling",
+      "Infrastructure as code",
+      "Observability, tracing and SLOs",
+      "Cloud networking and load balancing",
+      "Reliability and cost engineering",
+    ],
+  },
+  {
+    area: "Algorithms",
+    focus: [
+      "Graph theory and dynamic programming",
+      "Number theory and combinatorics",
+      "Range-query data structures",
+      "Complexity analysis and optimisation",
+      "Problem decomposition under constraints",
+    ],
+  },
+  {
+    area: "AI",
+    focus: [
+      "LLM application architecture",
+      "Retrieval-augmented generation",
+      "Agents and tool use",
+      "Evaluation and guardrails",
+      "Prompt and context engineering",
+    ],
+  },
 ];
