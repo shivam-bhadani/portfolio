@@ -1,0 +1,142 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import type { Element, ElementContent, Root, RootContent } from "hast";
+import rehypeSlug from "rehype-slug";
+import rehypeStringify from "rehype-stringify";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
+
+export type Topic = "Interviews" | "Job search" | "DSA" | "Competitive programming";
+
+export const topics: Topic[] = ["Interviews", "Job search", "DSA", "Competitive programming"];
+
+export type PostMeta = {
+  slug: string;
+  title: string;
+  order: number;
+  topic: Topic;
+  description: string;
+  readMinutes: number;
+};
+
+export type TocEntry = { id: string; number?: string; text: string };
+
+export type Post = PostMeta & {
+  html: string;
+  toc: TocEntry[];
+  prev?: PostMeta;
+  next?: PostMeta;
+};
+
+const directory = path.join(process.cwd(), "content", "student-guide");
+const wordsPerMinute = 200;
+
+function textOf(node: RootContent | ElementContent | Root): string {
+  if (node.type === "text") return node.value;
+  if ("children" in node) return node.children.map((child) => textOf(child as ElementContent)).join("");
+  return "";
+}
+
+function isElement(node: RootContent | ElementContent): node is Element {
+  return node.type === "element";
+}
+
+function numberHeadings() {
+  return (tree: Root) => {
+    for (const node of tree.children) {
+      if (!isElement(node) || node.tagName !== "h2") continue;
+      const first = node.children[0];
+      if (!first || first.type !== "text") continue;
+      const match = first.value.match(/^(\d+)\.\s+/);
+      if (!match) continue;
+      first.value = first.value.slice(match[0].length);
+      node.children.unshift({
+        type: "element",
+        tagName: "span",
+        properties: { className: ["n"] },
+        children: [{ type: "text", value: `${match[1]}.` }],
+      });
+    }
+  };
+}
+
+function collectToc(toc: TocEntry[]) {
+  return () => (tree: Root) => {
+    for (const node of tree.children) {
+      if (!isElement(node) || node.tagName !== "h2") continue;
+      const id = String(node.properties.id ?? "");
+      const [first, ...rest] = node.children;
+      const numbered = first && isElement(first) && first.tagName === "span";
+      toc.push({
+        id,
+        number: numbered ? textOf(first) : undefined,
+        text: (numbered ? rest.map(textOf).join("") : node.children.map(textOf).join("")).trim(),
+      });
+    }
+  };
+}
+
+function render(markdown: string) {
+  const toc: TocEntry[] = [];
+  const html = unified()
+    .use(remarkParse)
+    .use(remarkRehype)
+    .use(rehypeSlug)
+    .use(numberHeadings)
+    .use(collectToc(toc))
+    .use(rehypeStringify)
+    .processSync(markdown)
+    .toString();
+  return { html, toc };
+}
+
+function countWords(markdown: string) {
+  return markdown
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/[#*`>\\[\]_-]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+type Parsed = { meta: PostMeta; body: string };
+
+let cache: Parsed[] | undefined;
+
+function load(): Parsed[] {
+  if (cache) return cache;
+  cache = fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => {
+      const { data, content } = matter(fs.readFileSync(path.join(directory, file), "utf8"));
+      const topic = data.topic as Topic;
+      if (!topics.includes(topic)) throw new Error(`Unknown topic "${data.topic}" in ${file}`);
+      return {
+        body: content,
+        meta: {
+          slug: file.replace(/\.md$/, ""),
+          title: String(data.title),
+          order: Number(data.order),
+          topic,
+          description: String(data.description),
+          readMinutes: Math.max(1, Math.round(countWords(content) / wordsPerMinute)),
+        },
+      };
+    })
+    .sort((a, b) => a.meta.order - b.meta.order);
+  return cache;
+}
+
+export function getAllPosts(): PostMeta[] {
+  return load().map((entry) => entry.meta);
+}
+
+export function getPost(slug: string): Post | undefined {
+  const all = load();
+  const index = all.findIndex((entry) => entry.meta.slug === slug);
+  if (index === -1) return undefined;
+  const { meta, body } = all[index];
+  return { ...meta, ...render(body), prev: all[index - 1]?.meta, next: all[index + 1]?.meta };
+}
