@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme static {
   --color-*: initial;
   --radius-*: initial;
@@ -45,6 +47,19 @@
 
   --container-page: 1120px;
   --container-prose: 72ch;
+
+  --animate-toast-in: toast-in 140ms ease-out;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @theme inline {
@@ -135,5 +150,157 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer components {
+  .post-body {
+    max-width: var(--container-prose);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  .post-body > :first-child {
+    margin-top: 0;
+  }
+
+  .post-body p,
+  .post-body ul,
+  .post-body ol,
+  .post-body pre,
+  .post-body blockquote,
+  .post-body table,
+  .post-body figure,
+  .post-body [role="note"] {
+    margin: 0 0 14px;
+  }
+
+  .post-body ul,
+  .post-body ol {
+    padding-left: 22px;
+  }
+
+  .post-body ul {
+    list-style: disc;
+  }
+
+  .post-body ol {
+    list-style: decimal;
+  }
+
+  .post-body li {
+    margin: 4px 0;
+  }
+
+  .post-body li::marker {
+    color: var(--color-muted);
+  }
+
+  .post-body li > ul,
+  .post-body li > ol {
+    margin: 4px 0 0;
+  }
+
+  .post-body strong {
+    font-weight: 600;
+  }
+
+  .post-body h2 {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin: 36px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-rule);
+    font-size: var(--text-lg);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  .post-body h2 .n {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-body h3 {
+    margin: 24px 0 8px;
+    font-size: var(--text-md);
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .post-body a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  .post-body code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    font-weight: 500;
+    padding: 1px 4px;
+    background-color: var(--color-wash);
+    border: 1px solid var(--color-rule);
+  }
+
+  .post-body pre {
+    overflow-x: auto;
+    padding: 12px 14px;
+    background-color: var(--color-wash);
+    border: 1px solid var(--color-rule);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .post-body pre code {
+    padding: 0;
+    background: none;
+    border: 0;
+    font-size: inherit;
+  }
+
+  .post-body blockquote {
+    padding-left: 14px;
+    border-left: 2px solid var(--color-rule);
+    color: var(--color-ink-soft);
+  }
+
+  .post-body hr {
+    margin: 28px 0;
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .post-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  .post-body th {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--color-ink);
+    text-align: left;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .post-body td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: top;
+  }
+
+  .post-body [role="note"] {
+    padding: 10px 14px;
+    background-color: var(--color-notice);
+    border: 1px solid var(--color-notice-rule);
+    color: var(--color-notice-ink);
+    font-size: var(--text-base);
+    line-height: 1.5;
   }
 }

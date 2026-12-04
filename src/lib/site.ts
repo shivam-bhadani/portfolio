@@ -1,0 +1,19 @@
+export const site = {
+  name: "Shivam Bhadani",
+  url: "https://www.shivambhadani.com",
+  email: "shivambhadani28@gmail.com",
+  medium: "https://medium.com/@shivambhadani_",
+  github: "https://github.com/shivam-bhadani",
+  linkedin: "https://www.linkedin.com/in/shivambhadani/",
+  x: "https://x.com/shivambhadani_",
+};
+
+export type NavKey = "home" | "about" | "experience" | "guide" | "contact";
+
+export const nav: Array<{ key: NavKey; label: string; href: string }> = [
+  { key: "home", label: "Home", href: "/" },
+  { key: "about", label: "About", href: "/about" },
+  { key: "experience", label: "Experience", href: "/experience" },
+  { key: "guide", label: "Student guide", href: "/student-guide" },
+  { key: "contact", label: "Contact", href: "/contact" },
+];

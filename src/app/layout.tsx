@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { plexMono, plexSans, plexSansItalic } from "./fonts";
 import "./globals.css";
 
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shivambhadani.com"),
