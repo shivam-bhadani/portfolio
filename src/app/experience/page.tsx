@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Emphasis } from "@/components/Emphasis";
 import { PageShell } from "@/components/PageShell";
 import { Period } from "@/components/Period";
 import { Table, Td, Th } from "@/components/Table";
-import { experiences, type Experience, type Role } from "@/data/experiences";
-import { formatLength, formatMonth, monthsBetween, roleMonths } from "@/lib/dates";
+import { companyPeriod, experiences, type Role } from "@/data/experiences";
+import { formatMonth } from "@/lib/dates";
 import { cx } from "@/lib/cx";
 
 export const metadata: Metadata = {
@@ -12,17 +13,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/experience" },
 };
 
-function companyPeriod(experience: Experience) {
-  const newest = experience.roles[0];
-  const oldest = experience.roles[experience.roles.length - 1];
-  return { start: oldest.start, end: newest.end };
-}
-
 function WorkList({ work }: { work: string[] }) {
   return (
-    <ul className="flex max-w-[80ch] list-disc flex-col gap-1.5 pl-[18px] marker:text-muted">
+    <ul className="flex max-w-[80ch] list-disc flex-col gap-1.5 pl-4.5 marker:text-muted">
       {work.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <Emphasis text={item} />
+        </li>
       ))}
     </ul>
   );
@@ -35,15 +32,15 @@ function RoleTimeline({ roles }: { roles: Role[] }) {
         const current = index === 0 && !role.end;
         return (
           <li key={role.title} className="group/role relative pb-6 pl-6 last:pb-0">
-            <span aria-hidden="true" className="absolute top-3 bottom-0 left-[3px] w-px bg-rule group-last/role:hidden" />
+            <span aria-hidden="true" className="absolute top-3 bottom-0 left-0.75 w-px bg-rule group-last/role:hidden" />
             <span
               aria-hidden="true"
-              className={cx("absolute top-[7px] left-0 size-[7px]", current ? "bg-ink" : "border border-ink bg-paper")}
+              className={cx("absolute top-1.75 left-0 size-1.75", current ? "bg-ink" : "border border-ink bg-paper")}
             />
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
               <h3 className="text-base font-semibold">{role.title}</h3>
               <span className="text-xs text-muted tabular-nums">
-                <Period start={role.start} end={role.end} /> · {formatLength(roleMonths(role, roles[index - 1]))}
+                <Period start={role.start} end={role.end} />
               </span>
             </div>
             <div className="mt-2.5">
@@ -65,13 +62,12 @@ export default function ExperiencePage() {
       </p>
 
       <div className="mt-6">
-        <Table minWidth={600}>
+        <Table minWidth={520}>
           <thead>
             <tr>
               <Th>Company</Th>
               <Th>Role</Th>
               <Th align="right">Period</Th>
-              <Th align="right">Length</Th>
             </tr>
           </thead>
           <tbody>
@@ -91,12 +87,11 @@ export default function ExperiencePage() {
                       </span>
                     ) : null}
                   </Td>
-                  <Td align="right" className="text-xs whitespace-nowrap">
-                    <Period start={role.start} end={role.end} />
-                  </Td>
-                  <Td align="right" className="text-xs whitespace-nowrap">
-                    {formatLength(roleMonths(role, experience.roles[index - 1]))}
-                  </Td>
+                  {index === 0 ? (
+                    <Td rowSpan={experience.roles.length} align="right" className="text-xs whitespace-nowrap">
+                      <Period {...companyPeriod(experience)} />
+                    </Td>
+                  ) : null}
                 </tr>
               )),
             )}
@@ -117,7 +112,6 @@ export default function ExperiencePage() {
                 </h2>
                 <span className="text-xs text-muted tabular-nums">
                   <Period start={period.start} end={period.end} />
-                  {single ? null : <> · {formatLength(monthsBetween(period.start, period.end))}</>}
                 </span>
               </div>
               <div className="pt-3">
