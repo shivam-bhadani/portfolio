@@ -8,12 +8,14 @@ export type Role = {
 export type Experience = {
   id: string;
   company: string;
+  summary: string;
   roles: Role[];
 };
 
 export const experiences: Experience[] = [
   {
     id: "zomato",
+    summary: "Support platform infrastructure: a zero-downtime region migration, database re-sharding and peak-traffic readiness.",
     company: "Zomato",
     roles: [
       {
@@ -42,6 +44,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "nuvama",
+    summary: "Reporting APIs and automated PnL, holdings and insurance reports for a trading platform.",
     company: "Nuvama Wealth",
     roles: [
       {
@@ -59,6 +62,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "airblack",
+    summary: "The payment system and APIs for an e-commerce platform, plus its landing pages.",
     company: "Airblack",
     roles: [
       {
@@ -76,6 +80,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "codenation",
+    summary: "A modular chatbot kit for a Chrome extension, with a lip-synced 3D avatar.",
     company: "Trilogy Innovations (CodeNation)",
     roles: [
       {
