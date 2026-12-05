@@ -5,27 +5,33 @@ topic: "DSA"
 description: "Concrete LeetCode targets: 100 to 150 hards solved without hints, and four out of four problems in most contests."
 ---
 
-This blog is for those who want to do DSA from leetcode and don't want to solve codeforces.
+This guide is for anyone preparing DSA on LeetCode who doesn't want to do Codeforces.
 
-I always tell, number of questions don't have value. Always judge your skills from contests (weekly & biweekly) performance.
+There are only two targets to aim for:
 
-But the target should be to solve at least 100-150 leetcode hard to get accepted without seeing the solutions.
+- **Solve 100 to 150 LeetCode hard problems** without looking at hints or solutions.
+- **Solve all 4 problems in most contests.**
 
-And do 4/4 problems in contests.
+## 1. Judge yourself by contests, not problem count
 
-Now, it's up to you how many easy, mediums you require to get to that level.
+The number of problems you have solved means very little on its own. Judge your skill by how you perform in LeetCode's weekly and biweekly contests.
 
-Count only those lc hards in your solve count for which u haven't referred to any hint/solution.
+Your contest target is to solve all 4 problems in most contests.
 
-Even if you solved 250 hards but if you seen solution/hint of 200 then your solve count is 50 only.
+## 2. Solve 100 to 150 hards on your own
 
-Summary of the blog:
+Aim to get at least 100 to 150 hard problems accepted without seeing the solution.
 
-- Solve 100-150 leetcode hards without solution/hints.
-- Solve 4/4 problems in most contests.
+How many easy and medium problems you need before you get there is up to you. Some people need a lot, some need fewer. Use them to build up to hards, not as the goal.
 
-Try to stay away from clickbait posts like "Best way to utilise leetcode". Only way is to open problem -> code -> submit.
+## 3. Count only what you solved yourself
 
-I don't share any shortcuts. I have given the targets for leetcode in this post. Now, it's up to you to complete it.
+Count a hard problem only if you solved it without any hint or solution.
 
-The only way to achieve this is through investing time and doing work.
+If you solved 250 hards but looked at the hint or solution for 200 of them, your real count is 50.
+
+## 4. There is no shortcut
+
+Ignore clickbait posts about the "best way to use LeetCode", even though that is roughly this post's title. There is only one way: open a problem, code it, submit it.
+
+I don't have shortcuts to share. I have given you the targets. Reaching them takes time and work, and that part is up to you.
