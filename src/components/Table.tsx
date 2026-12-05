@@ -1,14 +1,13 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
-type TableProps = ComponentPropsWithoutRef<"table"> & { caption?: ReactNode; minWidth?: number };
+type TableProps = ComponentPropsWithoutRef<"table"> & { caption?: ReactNode };
 
-export function Table({ caption, minWidth, className, style, children, ...props }: TableProps) {
+export function Table({ caption, className, children, ...props }: TableProps) {
   return (
     <div className="overflow-x-auto">
       <table
         className={cx("w-full border-collapse [&_tbody_tr:last-child_td]:border-b-0", className)}
-        style={minWidth ? { minWidth, ...style } : style}
         {...props}
       >
         {caption ? <caption className="py-2.5 text-left text-sm text-muted">{caption}</caption> : null}
