@@ -21,6 +21,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  jobTitle: "Software Engineer",
+  worksFor: { "@type": "Organization", name: experiences[0].company, url: "https://www.zomato.com" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Kanpur" },
+  sameAs: [
+    site.linkedin,
+    site.github,
+    site.x,
+    site.instagram,
+    site.medium,
+    ...ratings.flatMap((rating) => (rating.url ? [rating.url] : [])),
+  ],
+};
+
 const facts: Array<{ label: string; value: ReactNode }> = [
   { label: "Current designation", value: `SDE 2 at ${experiences[0].company}` },
   { label: "Education", value: "IIT Kanpur" },
@@ -81,6 +99,10 @@ function SectionHeading({
 export default function Home() {
   return (
     <PageShell current="home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       <section className="flex flex-wrap items-start gap-x-12 gap-y-8 border-b border-rule pb-9">
         <div className="min-w-0 flex-[999_1_560px]">
           <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">
