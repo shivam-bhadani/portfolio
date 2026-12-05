@@ -8,6 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/shivambhadani/",
   x: "https://x.com/shivambhadani_",
   instagram: "https://www.instagram.com/shivambhadani_/",
+  resume: "https://drive.google.com/file/d/1ZIAxrm6DPfNwvl0ERzCshAchpVJT9gqE/view?usp=sharing",
   anilist: "https://anilist.co/user/shivambhadani/animelist",
 };
 

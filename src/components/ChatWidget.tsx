@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Faq } from "@/lib/chat/faq";
 import { cx } from "@/lib/cx";
+import { openChatEvent } from "@/lib/events";
 
 type Message = { role: "user" | "assistant"; content: string; error?: boolean };
 
@@ -90,6 +91,18 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
     if (dismissed) return;
     const timer = setTimeout(() => setTeaser(true), 2500);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    function onOpen() {
+      try {
+        sessionStorage.setItem(teaserKey, "1");
+      } catch {}
+      setTeaser(false);
+      setOpen(true);
+    }
+    window.addEventListener(openChatEvent, onOpen);
+    return () => window.removeEventListener(openChatEvent, onOpen);
   }, []);
 
   useEffect(() => {

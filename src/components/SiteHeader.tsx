@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, site, type NavKey } from "@/lib/site";
 import { ExternalLink } from "./ExternalLink";
+import { SearchButton } from "./SearchButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 const barLink = "inline-flex min-h-8 items-center text-muted aria-[current=page]:font-medium aria-[current=page]:text-ink";
@@ -44,7 +45,8 @@ export function SiteHeader({ current }: { current?: NavKey }) {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto sm:ml-0">
+        <div className="ml-auto flex items-center gap-3 sm:ml-0">
+          <SearchButton />
           <ThemeToggle />
         </div>
       </div>

@@ -62,7 +62,7 @@ export function knowledge() {
     "- Notice period: 15 days.",
     "- Looking for backend-heavy, full-stack, infrastructure or platform, and AI engineering roles, at SDE 2 or senior level, in product companies, startups or big tech.",
     "- Indian citizen. Would need visa sponsorship for roles in the US or Europe.",
-    "- Resume: https://drive.google.com/file/d/1ZIAxrm6DPfNwvl0ERzCshAchpVJT9gqE/view?usp=sharing",
+    `- Resume: ${site.resume}`,
     "- Spent a lot of college on competitive programming.",
     "- Outside work, writes tech blogs, reads AI research papers, and keeps the student guide on this site up to date. Writing is a hobby, not the job.",
     "- Hobbies: anime and football. Supports Real Madrid and Manchester United.",

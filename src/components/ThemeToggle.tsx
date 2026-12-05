@@ -1,21 +1,14 @@
 "use client";
 
+import { toggleTheme } from "@/lib/theme";
+
 const icon = "size-4.5 fill-none stroke-current stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]";
 
 export function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-  }
-
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={toggleTheme}
       className="-mr-2 inline-flex size-8 cursor-pointer items-center justify-center text-muted hover:text-ink"
     >
       <span className="sr-only dark:hidden">Switch to dark theme</span>
