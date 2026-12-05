@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { ChatWidget } from "@/components/ChatWidget";
+import { faqs } from "@/lib/chat/faq";
 import { plexMono, plexSans, plexSansItalic } from "./fonts";
 import "./globals.css";
 
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <ChatWidget faqs={faqs()} />
         <Analytics />
       </body>
     </html>
