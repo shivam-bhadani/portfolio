@@ -22,12 +22,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const personId = `${site.url}/#person`;
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: site.name,
   url: site.url,
-  jobTitle: "Software Engineer",
+  jobTitle: "Software Development Engineer 2",
   worksFor: { "@type": "Organization", name: experiences[0].company, url: "https://www.zomato.com" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Kanpur" },
   sameAs: [
@@ -38,6 +41,15 @@ const personJsonLd = {
     site.medium,
     ...ratings.flatMap((rating) => (rating.url ? [rating.url] : [])),
   ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
+  inLanguage: "en",
+  publisher: { "@id": personId },
 };
 
 const facts: Fact[] = [
@@ -74,6 +86,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
       />
       <section className="flex flex-wrap items-start gap-x-12 gap-y-8 border-b border-rule pb-9">
         <div className="min-w-0 flex-[999_1_560px]">
