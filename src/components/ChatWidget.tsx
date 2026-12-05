@@ -44,15 +44,15 @@ function Avatar({ size, online = false }: { size: "sm" | "md" | "lg"; online?: b
         "relative inline-flex shrink-0 items-center justify-center rounded-full bg-ink text-paper",
         size === "sm" && "size-7",
         size === "md" && "size-10",
-        size === "lg" && "size-14",
+        size === "lg" && "size-12 sm:size-14",
       )}
     >
-      <BotFace className={cx(size === "sm" ? "size-4.5" : size === "md" ? "size-6" : "size-8")} />
+      <BotFace className={cx(size === "sm" ? "size-4.5" : size === "md" ? "size-6" : "size-7 sm:size-8")} />
       {online ? (
         <span
           className={cx(
             "absolute right-0 bottom-0 rounded-full bg-pass ring-2 ring-paper",
-            size === "lg" ? "size-3.5" : "size-2.5",
+            size === "lg" ? "size-3 sm:size-3.5" : "size-2.5",
           )}
         />
       ) : null}
@@ -308,20 +308,24 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
       ) : null}
 
       {!open ? (
-        <div className="flex items-end gap-3">
+        <div className="relative">
           {teaser ? (
-            <div className="relative mb-2 animate-toast-in rounded-[16px] rounded-br-[4px] border border-rule bg-paper py-2.5 pr-8 pl-3.5 text-sm shadow-float">
-              <button type="button" onClick={openChat} className="cursor-pointer text-left">
+            <div className="absolute right-0 bottom-full mb-3 w-max max-w-[min(232px,calc(100vw-32px))] animate-toast-in rounded-[14px] border border-rule bg-paper py-2 pr-7 pl-3 text-sm shadow-float">
+              <button type="button" onClick={openChat} className="cursor-pointer text-left leading-snug">
                 <span className="font-medium">Hi there!</span> Ask me anything about Shivam.
               </button>
               <button
                 type="button"
                 onClick={dismissTeaser}
-                className="absolute top-1.5 right-1.5 inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-faint hover:bg-selected hover:text-ink"
+                className="absolute top-1 right-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-faint hover:bg-selected hover:text-ink"
               >
                 <span className="sr-only">Dismiss</span>
                 <span aria-hidden="true" className="text-xs">✕</span>
               </button>
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 right-5 size-3 rotate-45 border-r border-b border-rule bg-paper sm:right-6"
+              />
             </div>
           ) : null}
           <button
