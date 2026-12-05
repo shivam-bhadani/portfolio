@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ButtonLink } from "@/components/Button";
 import { CopyButton } from "@/components/CopyButton";
-import { ExternalLink } from "@/components/ExternalLink";
 import { PageShell } from "@/components/PageShell";
 import { PostToc, TocList } from "@/components/PostToc";
 import { Prose } from "@/components/Prose";
+import { SocialIcon } from "@/components/SocialIcons";
 import { getAllPosts, getPost, topicSlug, type PostMeta } from "@/lib/posts";
 import { site } from "@/lib/site";
 
@@ -111,14 +112,19 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
           <Prose html={post.html} />
 
           <div className="max-w-(--container-prose) text-md">
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-rule pt-4 text-sm">
+            <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 border-t border-rule pt-4 text-sm">
+              <p className="mr-2 font-medium text-muted">Share this post</p>
               <CopyButton label="Copy link" copiedMessage="Link is on your clipboard." value={url} />
-              <ExternalLink href={shareX}>
-                Share on X <span aria-hidden="true">↗</span>
-              </ExternalLink>
-              <ExternalLink href={shareLinkedIn}>
-                Share on LinkedIn <span aria-hidden="true">↗</span>
-              </ExternalLink>
+              <ButtonLink href={shareX}>
+                <SocialIcon name="x" className="size-3.5 shrink-0" />
+                <span className="sr-only">Share on </span>
+                X (Twitter)
+              </ButtonLink>
+              <ButtonLink href={shareLinkedIn}>
+                <SocialIcon name="linkedin" className="size-3.5 shrink-0" />
+                <span className="sr-only">Share on </span>
+                LinkedIn
+              </ButtonLink>
             </div>
 
             {related.length > 0 ? (
