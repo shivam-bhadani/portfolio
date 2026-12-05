@@ -39,7 +39,7 @@ export function PostToc({ toc }: { toc: TocEntry[] }) {
 
 export function TocList({ toc, active }: { toc: TocEntry[]; active?: string }) {
   return (
-    <ol className="flex flex-col text-sm">
+    <ol className="flex flex-col border-l border-rule text-sm">
       {toc.map((entry) => {
         const current = entry.id === active;
         return (
@@ -52,7 +52,7 @@ export function TocList({ toc, active }: { toc: TocEntry[]; active?: string }) {
                 current ? "border-ink font-medium text-ink" : "border-transparent text-muted hover:text-link",
               )}
             >
-              {entry.number ? <span className="min-w-5.5 text-right tabular-nums">{entry.number}</span> : null}
+              {entry.number ? <span className="min-w-5.5 tabular-nums">{entry.number}</span> : null}
               <span>{entry.text}</span>
             </a>
           </li>

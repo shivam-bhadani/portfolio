@@ -92,7 +92,7 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
         </p>
       </header>
 
-      <div className="mt-6 grid items-start gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="mt-6 grid items-start gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         {hasToc ? (
           <details className="group/toc border border-rule lg:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center justify-between bg-wash px-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
@@ -154,7 +154,7 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
           </div>
         </article>
 
-        <aside aria-label="On this page" className="sticky top-6 hidden border-t border-ink pt-2.5 lg:block">
+        <aside aria-label="On this page" className="sticky top-6 hidden lg:block">
           {hasToc ? (
             <>
               <p className="mb-1.5 text-xs font-medium text-muted">On this page</p>
