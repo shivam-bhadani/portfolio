@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 function WorkList({ work }: { work: string[] }) {
   return (
-    <ul className="flex list-disc flex-col gap-1.5 pl-4.5 marker:text-muted">
+    <ul className="flex max-w-[75ch] list-disc flex-col gap-1.5 pl-4.5 marker:text-muted">
       {work.map((item) => (
         <li key={item}>
           <Emphasis text={item} />
@@ -63,20 +63,22 @@ export default function ExperiencePage() {
       </div>
 
       <div className="mt-9 grid items-start gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <nav aria-label="Companies" className="border-t border-ink pt-2.5 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1">
+        <nav aria-label="Companies" className="hidden lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:block">
           <p className="mb-1 text-xs font-medium text-muted">Companies</p>
           <ol>
             {experiences.map((experience) => {
               const period = companyPeriod(experience);
-              const roles = experience.roles.map((role) => role.title).reverse();
+              const roles = experience.roles
+                .map((role) => role.title.replace("Software Development Engineer", "SDE"))
+                .reverse();
               return (
                 <li key={experience.id} className="border-b border-rule last:border-b-0">
                   <a
                     href={`#${experience.id}`}
-                    className="flex flex-col gap-0.5 py-2.5 text-ink hover:text-ink hover:no-underline"
+                    className="-mx-2 flex flex-col gap-0.5 px-2 py-2.5 text-ink hover:bg-wash hover:text-ink hover:no-underline"
                   >
                     <span className="flex items-baseline justify-between gap-3">
-                      <span className="min-w-0 font-semibold text-link">{experience.company}</span>
+                      <span className="min-w-0 font-medium">{experience.shortName ?? experience.company}</span>
                       <span className="shrink-0 text-xs text-muted tabular-nums">
                         <Period start={period.start} end={period.end} />
                       </span>

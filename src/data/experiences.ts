@@ -8,6 +8,7 @@ export type Role = {
 export type Experience = {
   id: string;
   company: string;
+  shortName?: string;
   summary: string;
   roles: Role[];
 };
@@ -34,8 +35,7 @@ export const experiences: Experience[] = [
         work: [
           "**Owned New Year readiness** for all services within the Nugget team at Zomato by load-testing and scaling infrastructure (**RDS MySQL**, **MongoDB**, **DynamoDB**, **OpenSearch**, **ECS**, **Redis**, **MQTT**), enabling smooth handling of **peak traffic** during the highest-demand event",
           "Contributed to the development of a **no-code AI Bot Builder**, currently powering Blinkit’s customer support automation, handling **10K+ daily requests** with high reliability",
-          "Built **Shift Management System** using **Golang**, **MongoDB**, and **Redis** to boost productivity",
-          "Enabled bulk roster uploads, real-time attendance tracking, and compliance analytics, increasing **workforce planning accuracy by 60%** and saving **20 hours/week** in manual effort",
+          "Built a **Shift Management System** in **Golang**, **MongoDB**, and **Redis** with bulk roster uploads, real-time attendance tracking, and compliance analytics, increasing **workforce planning accuracy by 60%** and saving **20 hours/week** in manual effort",
           "Built an **event-driven analytics pipeline** that delivered insights on productivity hours, late logins, and no-shows, contributing to a **25% improvement in shift adherence**",
           "**Re-engineered the Support Executive Assignment** logic, resulting in improved executive utilization",
         ],
@@ -82,6 +82,7 @@ export const experiences: Experience[] = [
     id: "codenation",
     summary: "A modular chatbot kit for a Chrome extension, with a lip-synced 3D avatar.",
     company: "Trilogy Innovations (CodeNation)",
+    shortName: "CodeNation",
     roles: [
       {
         title: "Software Development Engineer Intern",
