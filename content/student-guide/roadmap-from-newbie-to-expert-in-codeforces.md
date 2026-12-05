@@ -49,7 +49,7 @@ After 1400, learn:
 
 - Recursion: [Playlist](https://www.youtube.com/playlist?list=PL_z_8CaSLPWeT1ffjiImo0sYTcnLzo-wY)
 - Dynamic programming: [Playlist](https://www.youtube.com/playlist?list=PLqf9emQRQrnKA_EeveiXQj_uP25w8_5qL)
-    - To practice DP, solve this sheet: [DP problem sheet](https://docs.google.com/document/d/1eYZZFKfCTE5kJcmGIYybHaDdpqWgYwRZlwwUOmHz4Kg/edit)
+    - To practice DP, solve my [dynamic programming problem sheet](/student-guide/dynamic-programming-problem-sheet)
 - Graphs: [Playlist](https://www.youtube.com/playlist?list=PLgUwDviBIf0rGEWe64KWas0Nryn7SCRWw)
 - Trees: [Video](https://www.youtube.com/watch?v=HL5ouhfxlgk)
 - Disjoint set union (DSU): [Playlist](https://www.youtube.com/playlist?list=PLqf9emQRQrnIQ3DkkyBNGe1s4l3HqMqrz)
