@@ -5,69 +5,89 @@ topic: "Job search"
 description: "A one-page resume for software roles, section by section: education, experience, projects, achievements and skills."
 ---
 
-The resume should be of one page.
+A recruiter spends very little time on each resume. Yours should be easy to scan, fit on one page, and put your strongest proof of skill where they will see it first. This guide goes through it section by section.
 
-A good website to make resume is [overleaf](https://overleaf.com)
+## 1. Format and template
 
-Choose a simple resume template. Avoid using colourful ones.
+- **Keep it to one page.**
+- **Make it on [Overleaf](https://overleaf.com).** It is free, and its templates give you clean formatting without fighting a word processor.
+- **Pick a simple template.** Avoid colourful or heavily designed ones.
 
-This is a good template but you are free to choose any template of your choice: [FAANGPath resume template on Overleaf](https://www.overleaf.com/latex/templates/faangpath-simple-template/npsfpdqnxmbc)
+The [FAANGPath template on Overleaf](https://www.overleaf.com/latex/templates/faangpath-simple-template/npsfpdqnxmbc) is a good choice, but any simple template works.
 
-These are the major sections of resume in sequence:
+## 2. Section order
+
+Use these sections, in this order:
 
 1. Education
 2. Experience
 3. Projects
 4. Achievements
 5. Skills
-6. Course Work (optional)
-7. Position of Responsibility (Optional)
+6. Coursework (optional)
+7. Positions of responsibility (optional)
 
-Write optional sections if and only if you have lot of empty spaces after writing 1 to 5
+Add the optional sections only if the page still has a lot of empty space after the first five.
 
-Let's discuss each section:
+## 3. Education
 
-## 1. Education
-- Write college, degree, branch.
-- Mention CGPA if it is >=7 otherwise skip.
-- Write graduation year (like 2020-2024).
+- Write your college, degree and branch.
+- Mention your CGPA only if it is 7 or above. Otherwise, leave it out.
+- Write your graduation period, like 2020–2024.
+- Optionally, add class 12: school, board and percentage, with only the passing year, like 2020.
+- Don't add class 10.
 
-- (Optional) Write class 12 School, board, %tage and only write passing year (like 2020).
-- Don't write class 10.
+## 4. Experience
 
-## 2. Experience
-- Mention Internship, Freelancing here.
-- Don't write non-tech experience.
-- Highlight achievements and responsibilities.
-- Try to use numbers as much as possible.  
-    Ex: Implemented automated scaling, reducing infrastructure costs during low-traffic periods by 25%
+- List internships and freelance work here.
+- Leave out non-technical experience.
+- Focus on what you achieved and what you were responsible for.
+- Use numbers wherever you can. For example:
 
-## 3. Projects
-- Mention at least 3 projects, of which 2 are good.
-- Write 3-5 bullet points on each project.
-- Start your sentence with action verbs (like Built, Developed, Implemented).
-- Don't give full stop(.) after each bullet point.
-- Write in 3rd person. Don't use I, We.
-- Highlight tech-stack, libraries of your projects in bold letters.
-- Try to use full breadth of page means start your sentence from left and finish it on as right as possible i.e., minimise the black space on right.
-- Give GitHub, live link, video link for each project
-- The first bullet point of each project should be on what you have made. This point is non-technical that simply tells about your project.
-- Rest of points, explain on how you implemented each feature using certain libraries.
-- Use chatgpt to structure your sentences.
+  > Implemented automated scaling, reducing infrastructure costs during low-traffic periods by 25%
 
-## 4. Achievements
-- This section can be above projects if you have really good achievements (like higher expert, CM on CF).
-- Write CP ratings and your best rankings in different contests.
-- Mention if you performed good in any hackathons.
-- Don't write non-tech/ irrelevant achievements here (like won easy writing competition).
-- Use 3rd person and don't use I, We.
-- Mention JEE Ranks on top, but if your rank was not good then don't write it.
+## 5. Projects
 
-## 5. Skills
-- Categorize this section into different sub-sections like Programming Languages, Frameworks/Libraries, Databases, DevOps etc
-- Mention only those skills for which you have proof of work i.e., the ones you have mentioned in the projects and experience section.
+**What to include:**
 
-## Important Points to Note
-- Don't write an Objective or Summary in the resume (like I'm hardworking, enthusiastic etc).
-- Try to bold every tech-stack, and important keywords in the resume.
-- Get your resume reviewed with your seniors.
+- At least 3 projects, of which at least 2 are strong.
+- 3 to 5 bullet points for each project.
+- A GitHub link, live link and demo video link for each project, if you have them.
+
+**How to write the bullet points:**
+
+- The **first bullet** says what you built, in plain words, without technical detail.
+- The **remaining bullets** explain how you built each feature, and with which libraries.
+- **Start every bullet with an action verb,** like Built, Developed or Implemented.
+- **Don't use pronouns** like "I" or "we".
+- **Bold the tech stack and libraries.**
+- **Don't end bullets with a full stop.**
+- **Fill each line.** Write bullets that run close to the right margin instead of leaving one or two words on a new line. Empty space on the right wastes the page.
+- Use ChatGPT to help tighten your sentences, if it helps.
+
+For example:
+
+> Built a real-time chat app where users can create group rooms and share files
+>
+> Implemented real-time messaging with **Socket.IO** and stored chat history in **MongoDB**
+
+## 6. Achievements
+
+- Write your competitive programming ratings and your best contest ranks.
+- Mention hackathons where you did well.
+- Put your JEE rank first in this section if it is good. If it isn't, leave it out.
+- Leave out non-technical or irrelevant achievements, like winning an essay-writing competition.
+- Don't use pronouns like "I" or "we".
+
+If your achievements are very strong, for example Expert or higher on Codeforces, move this section above Projects.
+
+## 7. Skills
+
+- Group your skills into categories, like Programming languages, Frameworks and libraries, Databases, and DevOps.
+- List only skills you have proof of: ones that appear in your Projects or Experience sections.
+
+## 8. Final checks
+
+- **Don't write an objective or summary.** Lines like "hardworking and enthusiastic" add nothing.
+- **Bold the tech stack and important keywords** throughout the resume, so a quick scan picks them up.
+- **Get it reviewed by your seniors** before you send it out.
