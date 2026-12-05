@@ -2,57 +2,84 @@
 title: "FAQs about competitive programming"
 order: 12
 topic: "Competitive programming"
-description: "Short answers to common competitive programming questions: platforms, prerequisites, practice, contests, maths and LeetCode."
+description: "Short answers to common competitive programming questions: platforms, prerequisites, practice, contests, maths, LeetCode, and whether CP is still worth it now that AI can solve problems."
 ---
 
-**Q)** Which is the best platform to give contests?
+Short answers to the questions I get asked most about competitive programming (CP). For a step-by-step plan, read the [roadmap from newbie to expert on Codeforces](/student-guide/roadmap-from-newbie-to-expert-in-codeforces).
 
-**Ans)** Codeforces and Atcoder
+## 1. Getting started
 
-**Q)** Pre-requisite to start CP?
+### Which platform is best for contests?
 
-**Ans)** C++ and STL
+Codeforces and AtCoder.
 
-**Q)** Is knowledge of DSA required to start Codeforces?
+### What do I need to know before starting CP?
 
-**Ans)** No, DSA is not required.
+C++ and the STL. Nothing else.
 
-**Q)** Where to practice qsns?
+### Do I need to know DSA to start Codeforces?
 
-**Ans)** Codeforces Problemset
+No. You can start without any DSA.
 
-**Q)** Do you recommend any sheet for practice?
+## 2. Practice
 
-**Ans)** No, do Codeforces problemset. That is the best sheet.
+### Where should I practice problems?
 
-**Q)** Should I practice qsn rating-wise or topic-wise?
+The [Codeforces problemset](https://codeforces.com/problemset).
 
-**Ans)** Rating-Wise. Set a rating then start practicing problem from top. Those are the latest qsns and best for practice.
+### Do you recommend any problem sheet?
 
-**Q)** When to start giving contests?
+No. The Codeforces problemset is the best sheet there is.
 
-**Ans)** From Day 1. Problem A & B of contests don't require any knowledge.
+### Should I practice rating-wise or topic-wise?
 
-**Q)** What type of contests should I give as a beginner?
+Rating-wise. Pick a rating and solve problems from the top of the list. Those are the newest problems, and the best ones to practice on.
 
-**Ans)** Don't think. Give all contest which happens in Codeforces for which u are eligible to register (div 2, div 3, div4, edu round etc).
+### Should I use LeetCode?
 
-**Q)** Is CP required to clear Online Assessment?
+For CP, no. Practice on the Codeforces problemset the whole time.
 
-**Ans)** Yes in 70% of cases
+Use LeetCode in two situations only:
 
-**Q)** How much rating is sufficient to clear most of the OAs my own without anyone's help?
+- **For interviews:** solve popular interview questions on LeetCode in the 2 months before placement or internship season.
+- **For topic practice:** after you learn a new data structure or algorithm, practicing it topic-wise on LeetCode can help.
 
-**Ans)** Stable Expert (1700)
+The rest of the time, stay on Codeforces.
 
-**Q)** Is CP required to clear interviews?
+## 3. Contests
 
-**Ans)** Strict No. Anyone with basic leetcode skill can clear interviews. CP is not required.
+### When should I start giving contests?
 
-**Q)** Do I have to be good at maths to become good at CP?
+From day 1. Problems A and B in a contest don't need any prior knowledge.
 
-**Ans)** Till 2000 rated problems, I have seen no math is required. Anyone who doesn't know math can also become good at CP. The only math topic used in CP is Permutations & Combination of class 11.
+### Which contests should I give as a beginner?
 
-**Q)** Should I use leetcode?
+Don't overthink it. Give every Codeforces contest you are eligible to register for: Div. 2, Div. 3, Div. 4, Educational rounds and so on.
 
-**Ans)** No, practice on Codeforces problemset whole time. Do popular interview questions on leetcode 2 months before placement/intern season. Rest of the time don't touch leetcode. You can do leetcode sometimes for topic-wise practice after learning any DS or Algo.
+## 4. CP and placements
+
+### Do I need CP to clear online assessments?
+
+In my experience, yes, in about 70% of cases.
+
+### What rating is enough to clear most online assessments on my own?
+
+A stable Expert rating, around 1700.
+
+### Do I need CP to clear interviews?
+
+No, not at all. Anyone with basic LeetCode skills can clear interviews. CP helps, as the last section explains, but it isn't required.
+
+## 5. Maths
+
+### Do I have to be good at maths to be good at CP?
+
+No. In my experience, problems up to about 2000 rating need almost no maths, and people who aren't good at maths become good at CP all the time. The main maths topic you will use is permutations and combinations from class 11.
+
+## 6. Is CP still worth it now that AI can solve it?
+
+AI can now fully solve even 2500-rated Codeforces problems. So it is fair to ask whether CP still matters.
+
+I think it matters as much as ever. CP was never only about the answer. It trains your brain to break down hard problems, think clearly under time pressure, and find solutions you have never seen before. That ability stays with you long after college, whatever tools you use.
+
+There is also a practical payoff. **If you do CP in college and reach Expert or higher on Codeforces, you will never have to worry about interview preparation for a job switch again.** You will be able to clear software development interviews with ease, and walk into them with more confidence than people who never did CP.
