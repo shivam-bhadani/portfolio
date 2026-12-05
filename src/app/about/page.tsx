@@ -28,6 +28,7 @@ const facts: Fact[] = [
   { label: "Education", value: "IIT Kanpur" },
   { label: "From", value: "Jharkhand, India" },
   { label: "Codeforces", value: codeforces.title },
+  { label: "Hobbies", value: "Anime, football" },
   {
     label: "Elsewhere",
     value: (
@@ -81,8 +82,11 @@ export default function AboutPage() {
             <p>
               In my free time I write <ExternalLink href={site.medium}>tech blogs</ExternalLink>, read AI research
               papers, and keep the student guide on this site up to date so juniors don’t have to learn placement prep
-              the hard way. Away from the screen of code, I watch a lot of{" "}
-              <ExternalLink href={site.anilist}>anime</ExternalLink>.
+              the hard way.
+            </p>
+            <p>
+              Away from code, I watch a lot of <ExternalLink href={site.anilist}>anime</ExternalLink>. I’m also a big
+              football fan and support Real Madrid and Manchester United.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
