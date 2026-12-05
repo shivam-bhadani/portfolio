@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Student guide",
   description:
-    "Short, practical posts on placements, DSA, competitive programming and the off-campus job hunt, for college students in India.",
+    "Short, practical posts on placements, DSA, competitive programming, backend development and the off-campus job hunt, for college students.",
   alternates: { canonical: "/student-guide" },
 };
 
@@ -40,10 +40,12 @@ export default function StudentGuidePage() {
       <div className="flex flex-wrap items-start gap-x-12 gap-y-8 border-b border-rule pb-9">
         <div className="min-w-0 flex-[999_1_560px]">
           <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">Student guide</p>
-          <h1 className="mt-2 max-w-[32ch] text-2xl font-semibold">Placement prep, without learning it the hard way.</h1>
+          <h1 className="mt-2 max-w-[32ch] text-2xl font-semibold">
+            Placement prep and engineering basics, without learning them the hard way.
+          </h1>
           <p className="mt-5 max-w-prose text-md">
-            Short, practical posts on placements, DSA, competitive programming and the off-campus job hunt, for college
-            students in India.
+            Short, practical posts on placements, DSA, competitive programming, backend development and the off-campus
+            job hunt, for college students.
           </p>
           <p className="mt-3 text-sm text-muted">
             By <Link href="/about">{site.name}</Link> · Codeforces Expert · IIT Kanpur

@@ -55,12 +55,10 @@ export function TopicPanel({ items }: { items: TopicInfo[] }) {
             href={`?topic=${topicSlug(item.topic)}#${listId}`}
             onClick={(event) => choose(event, item.topic)}
             aria-current={item.topic === active ? "true" : undefined}
-            className="group/topic flex items-start gap-3 px-3 py-2.5 text-ink hover:bg-wash hover:text-ink hover:no-underline aria-[current=true]:bg-selected"
+            title={item.summary}
+            className="group/topic flex items-center gap-3 px-3 py-2.5 text-ink hover:bg-wash hover:text-ink hover:no-underline aria-[current=true]:bg-selected"
           >
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-sm font-semibold group-hover/topic:underline">{item.topic}</span>
-              <span className="text-xs text-muted">{item.summary}</span>
-            </span>
+            <span className="min-w-0 flex-1 text-sm font-semibold group-hover/topic:underline">{item.topic}</span>
             <span className="shrink-0 font-mono text-xs text-muted tabular-nums">{item.count}</span>
           </a>
         </li>
