@@ -155,6 +155,17 @@ export function getAllPosts(): PostMeta[] {
   return load().map((entry) => entry.meta);
 }
 
+const startHereSlugs = [
+  "minimum-knowledge-to-crack-interviews",
+  "how-to-search-and-apply-for-off-campus-jobs-and-internships",
+  "what-to-do-to-get-shortlisted-for-interviews",
+];
+
+export function getStartHere(): PostMeta[] {
+  const posts = getAllPosts();
+  return startHereSlugs.flatMap((slug) => posts.filter((post) => post.slug === slug));
+}
+
 export function getPost(slug: string): Post | undefined {
   const all = load();
   const index = all.findIndex((entry) => entry.meta.slug === slug);

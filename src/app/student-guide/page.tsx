@@ -6,7 +6,7 @@ import { ExternalLink } from "@/components/ExternalLink";
 import { GuideList, TopicPanel, type TopicInfo } from "@/components/GuideIndex";
 import { Notice } from "@/components/Notice";
 import { PageShell } from "@/components/PageShell";
-import { getAllPosts, topics, type Topic } from "@/lib/posts";
+import { getAllPosts, getStartHere, topics, type Topic } from "@/lib/posts";
 import { cx } from "@/lib/cx";
 import { site } from "@/lib/site";
 
@@ -24,15 +24,9 @@ const summaries: Record<Topic, string> = {
   "Competitive programming": "A Codeforces roadmap, and answers to common questions.",
 };
 
-const startHere = [
-  "minimum-knowledge-to-crack-interviews",
-  "how-to-search-and-apply-for-off-campus-jobs-and-internships",
-  "what-to-do-to-get-shortlisted-for-interviews",
-];
-
 export default function StudentGuidePage() {
   const posts = getAllPosts();
-  const path = startHere.flatMap((slug) => posts.filter((post) => post.slug === slug));
+  const path = getStartHere();
   const items: TopicInfo[] = topics.map((topic) => ({
     topic,
     summary: summaries[topic],
