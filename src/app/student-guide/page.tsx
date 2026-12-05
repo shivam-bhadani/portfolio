@@ -23,6 +23,7 @@ const summaries: Record<Topic, string> = {
   "Job search": "Finding openings, resumes, referrals and getting shortlisted.",
   DSA: "Online assessments, LeetCode, and preparing when time is short.",
   "Competitive programming": "A Codeforces roadmap, and answers to common questions.",
+  Backend: "A first-principles roadmap for learning backend development.",
 };
 
 export default function StudentGuidePage() {
