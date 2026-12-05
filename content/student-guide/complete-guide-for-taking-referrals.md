@@ -5,23 +5,56 @@ topic: "Job search"
 description: "A referral message template that employees can copy straight into their portal, and the mistakes that get requests ignored."
 ---
 
-## Template
-I am \<Your Name\>, 2024 graduate from \<Your College\>.
+A referral request works when the person you ask has to do almost nothing. Most employees are happy to refer you, but they won't write your pitch for you or hunt for the job link. Give them everything in one message, written so they can paste it straight into their company's referral portal.
 
-Job Link - Provide job link for which you want referral.
+## 1. The message template
 
-Why is this candidate good for this position?
+Send this as one complete message:
 
-- Write this in 3rd person. Write achievements and past experience.
-- Write this in 70-80 words.
+```
+I am <Your Name>, a <Year> graduate from <Your College>.
 
-Most referral portals ask the above question. So, if you give the above answer to the person you asked for referral, then he/she can copy-paste that answer. Make sure to write it in 3rd person.
+Job link: <link to the exact opening>
+Resume: <Google Drive link, with "Anyone with the link can view" access>
 
-## Mistakes to avoid
-- Don't send Hi, Hello etc. Make sure to send complete message in one go.
-- Always attach the Job Link for which you want referral.
-- Give drive link of your resume instead of pdf. And make sure to give "anyone can view" access to the link.
-- If you are not able to get referral then may be you are reaching out to less number of people. Revert back rate is very low so send referral message to at least 20-25 people on LinkedIn.
-- If you want to take referral for any job link, don't apply. First, take referral, then a unique link will come in email inbox. Apply through that link. Sometimes, you don't need to apply after referral, depending upon company.
-- Sometimes, in the wait of taking referral, opening gets closed. So, the solution is:  
-    Direct apply through an Alt email and go for referral with a different email. So, even if you don't get referral in time, at least you have applied directly through an alt email.
+Why is this candidate a good fit for this position?
+<70 to 80 words, written in the third person>
+```
+
+## 2. Writing "why this candidate is a good fit"
+
+Most referral portals ask the employee this exact question. If your message already answers it, they can copy and paste your answer instead of writing one themselves, which makes them far more likely to refer you.
+
+- **Write it in the third person**, as if the employee is describing you: `<Your Name> has…`, not `I have…`.
+- **Keep it to 70 to 80 words.**
+- **Fill it with evidence:** your achievements and past experience, such as internships, projects, and contest ratings or ranks.
+
+## 3. Ask enough people
+
+Most people won't reply. If you aren't getting referrals, you are probably asking too few people. Send your message to **at least 20 to 25 people on LinkedIn** for each opening you care about.
+
+## 4. Don't apply before you get the referral
+
+If you want a referral for an opening, don't apply to it yourself first.
+
+1. Ask for the referral.
+2. Once the employee refers you, you will usually get an email with a unique application link.
+3. Apply through that link.
+
+At some companies, the referral itself is the application, and you don't need to apply again.
+
+## 5. If the opening might close before you get a referral
+
+Sometimes an opening closes while you are still waiting for a referral. To avoid losing it:
+
+- Apply directly with an alternate email address.
+- Ask for the referral using your main email address.
+
+That way, even if the referral doesn't come in time, you have still applied.
+
+## 6. Mistakes to avoid
+
+- **Sending just "Hi" or "Hello".** Send the complete message in one go. Most people won't reply to a greeting and wait for the rest.
+- **Leaving out the job link.** Always include the link to the exact opening.
+- **Attaching a PDF.** Share a Google Drive link to your resume instead, and set access to "Anyone with the link can view".
+- **Writing the pitch in the first person.** The employee then has to rewrite it before they can paste it.
