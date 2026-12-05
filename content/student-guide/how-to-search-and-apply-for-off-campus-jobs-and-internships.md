@@ -3,6 +3,7 @@ title: "How to search and apply for off-campus jobs and internships"
 order: 3
 topic: "Job search"
 description: "Getting noticed on X and LinkedIn, where to find off-campus openings, how referrals and cold emails work, and which hackathons and job sites to use."
+updated: "2026-12-05"
 ---
 
 Off-campus hiring has no placement cell to bring openings to you. You have to get noticed, find openings yourself, and apply in a way that gets your resume seen. These are the ways I know that work.

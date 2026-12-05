@@ -3,6 +3,7 @@ title: "A complete guide to making a resume for software roles"
 order: 5
 topic: "Job search"
 description: "A one-page resume for software roles, section by section: education, experience, projects, achievements and skills."
+updated: "2026-12-05"
 ---
 
 A recruiter spends very little time on each resume. Yours should be easy to scan, fit on one page, and put your strongest proof of skill where they will see it first. This guide goes through it section by section.

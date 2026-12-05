@@ -3,6 +3,7 @@ title: "Applying a lot but not getting shortlisted for interviews?"
 order: 4
 topic: "Job search"
 description: "Why shortlisting works differently at MNCs and startups for freshers, and what you can actually control at each."
+updated: "2026-12-05"
 ---
 
 This guide is for freshers and interns. If you have a year or more of experience, the patterns are different and most of this won't apply to you.

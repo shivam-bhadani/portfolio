@@ -3,6 +3,7 @@ title: "What is the best way to use LeetCode?"
 order: 8
 topic: "DSA"
 description: "Concrete LeetCode targets: 100 to 150 hards solved without hints, and four out of four problems in most contests."
+updated: "2026-12-05"
 ---
 
 This guide is for anyone preparing DSA on LeetCode who doesn't want to do Codeforces.

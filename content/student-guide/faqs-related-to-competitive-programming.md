@@ -3,6 +3,7 @@ title: "FAQs about competitive programming"
 order: 12
 topic: "Competitive programming"
 description: "Short answers to common competitive programming questions: platforms, prerequisites, practice, contests, maths, LeetCode, and whether CP is still worth it now that AI can solve problems."
+updated: "2026-12-05"
 ---
 
 Short answers to the questions I get asked most about competitive programming (CP). For a step-by-step plan, read the [roadmap from newbie to expert on Codeforces](/student-guide/roadmap-from-newbie-to-expert-in-codeforces).

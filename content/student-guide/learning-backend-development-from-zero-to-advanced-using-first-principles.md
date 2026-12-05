@@ -3,6 +3,7 @@ title: "Learning backend development from zero to advanced using first principle
 order: 13
 topic: "Backend"
 description: "A tool-agnostic backend roadmap: a first app, DSA, projects, then networking, protocols, databases, caching, queues, testing, proxies and security."
+updated: "2026-12-05"
 ---
 
 You could ask ChatGPT how to learn backend development, and it would give you an answer. But I think it helps more to learn from someone who has actually done it. So in this post, I'll share how I learned backend development, and how I would start if I were a beginner again.

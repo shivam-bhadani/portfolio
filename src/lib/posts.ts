@@ -18,6 +18,7 @@ export type PostMeta = {
   order: number;
   topic: Topic;
   description: string;
+  updated: Date;
   readMinutes: number;
 };
 
@@ -135,6 +136,10 @@ function load(): Parsed[] {
       const { data, content } = matter(fs.readFileSync(path.join(directory, file), "utf8"));
       const topic = data.topic as Topic;
       if (!topics.includes(topic)) throw new Error(`Unknown topic "${data.topic}" in ${file}`);
+      const updated = new Date(String(data.updated));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data.updated)) || Number.isNaN(updated.getTime())) {
+        throw new Error(`Missing or invalid "updated" date (YYYY-MM-DD) in ${file}`);
+      }
       return {
         body: content,
         meta: {
@@ -143,6 +148,7 @@ function load(): Parsed[] {
           order: Number(data.order),
           topic,
           description: String(data.description),
+          updated,
           readMinutes: Math.max(1, Math.round(countWords(content) / wordsPerMinute)),
         },
       };

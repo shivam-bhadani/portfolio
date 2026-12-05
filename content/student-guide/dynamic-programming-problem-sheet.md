@@ -3,6 +3,7 @@ title: "Dynamic programming problem sheet"
 order: 14
 topic: "DSA"
 description: "A curated list of dynamic programming problems: conceptual patterns first, then bitmask DP, digit DP, meet-in-the-middle, and LeetCode and Codeforces practice."
+updated: "2026-12-05"
 ---
 
 This is the sheet I recommend for learning dynamic programming (DP). It starts with the classic patterns, moves on to advanced techniques, and ends with practice problems to test yourself.

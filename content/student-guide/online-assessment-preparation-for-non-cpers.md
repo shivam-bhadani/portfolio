@@ -3,6 +3,7 @@ title: "Online assessment prep if you are not a competitive programmer"
 order: 7
 topic: "DSA"
 description: "How to prepare for coding online assessments without a Codeforces background: solving past OA problems, taking LeetCode contests, practicing under a timer and upsolving."
+updated: "2026-12-05"
 ---
 
 An online assessment (OA) is the coding test a company gives you before it shortlists you for interviews. It usually has 3 to 4 problems, and you get 1 to 2 hours to solve them.

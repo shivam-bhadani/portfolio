@@ -3,6 +3,7 @@ title: "How to ask for a referral: templates and mistakes to avoid"
 order: 6
 topic: "Job search"
 description: "A referral message template that employees can copy straight into their portal, and the mistakes that get requests ignored."
+updated: "2026-12-05"
 ---
 
 A referral request works when the person you ask has to do almost nothing. Most employees are happy to refer you, but they won't write your pitch for you or hunt for the job link. Give them everything in one message, written so they can paste it straight into their company's referral portal.

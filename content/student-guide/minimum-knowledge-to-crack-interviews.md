@@ -3,6 +3,7 @@ title: "Minimum knowledge required to crack software developer interviews"
 order: 1
 topic: "Interviews"
 description: "A prioritized list of the minimum you need to clear most software interviews: projects, DSA, OOP, system design, DBMS, OS, SQL, LLD and networks."
+updated: "2026-12-05"
 ---
 
 This is the minimum you need to know to clear most software developer interviews, in order of priority.

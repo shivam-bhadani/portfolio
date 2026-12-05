@@ -3,6 +3,7 @@ title: "Roadmap from newbie to expert on Codeforces"
 order: 11
 topic: "Competitive programming"
 description: "A rating-by-rating Codeforces roadmap from 800 to Expert, with the topics to learn at each stage and resources for each."
+updated: "2026-12-05"
 ---
 
 This is the roadmap I would follow if I were starting Codeforces again. It is split by rating: at each stage you learn only what the next band of problems needs, and spend the rest of your time solving.

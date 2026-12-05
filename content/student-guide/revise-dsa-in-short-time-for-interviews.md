@@ -3,6 +3,7 @@ title: "How to revise DSA for interviews in a short time"
 order: 10
 topic: "DSA"
 description: "How to revise DSA in 3 to 4 months before interviews: why InterviewBit works best, how to pace it, re-solving the problems you missed, and revising patterns instead of problems."
+updated: "2026-12-05"
 ---
 
 When interviews are only a few months away, you don't have time to learn DSA from scratch or to solve problems at random. You need one well-chosen problem set, a pace you can keep, and a way to make sure what you revise actually sticks.

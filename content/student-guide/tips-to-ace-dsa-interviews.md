@@ -3,6 +3,7 @@ title: "Some tips to ace your DSA interviews"
 order: 2
 topic: "Interviews"
 description: "Seven habits for DSA interviews: readable code, small functions, asking for hints, explaining as you write, and skipping brute force."
+updated: "2026-12-05"
 ---
 
 Solving the problem is only part of a DSA interview. The interviewer is also judging how you write code and how you think out loud. These seven habits cover both, and the last one saves you the time you need to finish.

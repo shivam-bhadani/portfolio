@@ -3,6 +3,7 @@ title: "Wasted 2-3 years of college? DSA or dev in the time left"
 order: 9
 topic: "DSA"
 description: "What to focus on with limited time before placements: basic DSA first, then CP or development depending on your college, and a project you can defend in interviews."
+updated: "2026-12-05"
 ---
 
 If time is short, the worst thing you can do is spend more of it researching what to study. Pick a direction and start. You know your strengths better than anyone, so trust that.

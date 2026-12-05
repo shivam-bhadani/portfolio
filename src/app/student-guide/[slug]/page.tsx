@@ -61,6 +61,18 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
   const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
   const topicHref = `/student-guide?topic=${topicSlug(post.topic)}`;
   const hasToc = post.toc.length > 0;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en",
+    articleSection: post.topic,
+    author: { "@type": "Person", name: site.name, url: site.url },
+    publisher: { "@type": "Person", name: site.name, url: site.url },
+  };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -76,6 +88,10 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c") }}
       />
       <nav aria-label="Breadcrumb" translate="no" className="font-mono text-xs text-muted wrap-anywhere">
         <Link href="/student-guide">student-guide</Link> / {post.slug}
