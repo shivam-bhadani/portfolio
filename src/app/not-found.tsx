@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Block } from "@/components/Block";
 import { ButtonLink } from "@/components/Button";
 import { ExternalLink } from "@/components/ExternalLink";
+import { FactList, type Fact } from "@/components/FactList";
 import { PageShell } from "@/components/PageShell";
+import { SectionHeading } from "@/components/SectionHeading";
 import { articles, featuredArticle } from "@/data/articles";
 import { cx } from "@/lib/cx";
 import { site } from "@/lib/site";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   description: "This page doesn’t exist. Head home, or pick a page from the site.",
 };
 
-const verdict: Array<{ label: string; value: ReactNode }> = [
+const verdict: Fact[] = [
   { label: "Problem", value: "Find the page you asked for" },
   {
     label: "Verdict",
@@ -68,24 +69,12 @@ export default function NotFound() {
         </div>
 
         <Block title="Submission" meta={<span className="font-mono tabular-nums">#404</span>} className="flex-[1_1_320px]">
-          <dl className="text-sm">
-            {verdict.map((row) => (
-              <div key={row.label} className="flex gap-4 border-b border-rule px-3 py-2.5 last:border-b-0">
-                <dt className="w-22 shrink-0 text-muted">{row.label}</dt>
-                <dd className="min-w-0 font-medium">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <FactList facts={verdict} labelClassName="w-22" />
         </Block>
       </section>
 
       <section aria-labelledby="pages-title" className="mt-9">
-        <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 id="pages-title" className="text-lg font-semibold">
-            Try one of these
-          </h2>
-          <p className="text-muted">Every page on the site.</p>
-        </div>
+        <SectionHeading id="pages-title" title="Try one of these" meta="Every page on the site." />
         <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
           {destinations.map((destination, index) => (
             <li
@@ -114,15 +103,16 @@ export default function NotFound() {
       </section>
 
       <section aria-labelledby="writing-title" className="mt-10">
-        <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 id="writing-title" className="text-lg font-semibold">
-            Or read something instead
-          </h2>
-          <p className="text-muted">Backend and infrastructure, from first principles.</p>
-          <ExternalLink href={site.medium} className="ml-auto text-sm">
-            All on Medium <span aria-hidden="true">↗</span>
-          </ExternalLink>
-        </div>
+        <SectionHeading
+          id="writing-title"
+          title="Or read something instead"
+          meta="Backend and infrastructure, from first principles."
+          action={
+            <ExternalLink href={site.medium}>
+              All on Medium <span aria-hidden="true">↗</span>
+            </ExternalLink>
+          }
+        />
         <div className="grid border-t border-b border-t-ink border-b-rule lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <article className="flex flex-col gap-2.5 border-b border-rule bg-wash p-5 lg:border-b-0">
             <p className="font-mono text-xs text-muted">Featured · {featuredArticle.topic}</p>

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Block } from "@/components/Block";
 import { ButtonLink } from "@/components/Button";
 import { ExternalLink } from "@/components/ExternalLink";
+import { FactList, type Fact } from "@/components/FactList";
 import { PageShell } from "@/components/PageShell";
 import { SayHello } from "@/components/SayHello";
 import { Period } from "@/components/Period";
+import { SectionHeading } from "@/components/SectionHeading";
 import { SocialIcon, type SocialName } from "@/components/SocialIcons";
 import { areas } from "@/data/areas";
 import { articles, featuredArticle } from "@/data/articles";
-import { contestResults, ratings } from "@/data/competitive";
+import { bestCodeforcesResult, codeforces, ratings } from "@/data/competitive";
 import { companyPeriod, experiences } from "@/data/experiences";
 import { cx } from "@/lib/cx";
 import { newTabLabel, newTabProps } from "@/lib/links";
@@ -39,11 +40,11 @@ const personJsonLd = {
   ],
 };
 
-const facts: Array<{ label: string; value: ReactNode }> = [
+const facts: Fact[] = [
   { label: "Current designation", value: `SDE 2 at ${experiences[0].company}` },
   { label: "Education", value: "IIT Kanpur" },
   { label: "Based in", value: "Gurugram, India" },
-  { label: "Codeforces", value: `Expert · ${ratings.find((rating) => rating.platform === "Codeforces")?.maxRating}` },
+  { label: "Codeforces", value: `${codeforces.title} · ${codeforces.maxRating}` },
 ];
 
 const socials: Array<{ name: SocialName; label: string; href: string }> = [
@@ -52,49 +53,20 @@ const socials: Array<{ name: SocialName; label: string; href: string }> = [
   { name: "x", label: "X", href: site.x },
 ];
 
-const platformIcons: Record<string, SocialName> = {
-  Codeforces: "codeforces",
-  CodeChef: "codechef",
-  LeetCode: "leetcode",
-};
-
-const bestCodeforces = contestResults
-  .filter((result) => result.contest.startsWith("Codeforces"))
-  .reduce((best, result) => (result.globalRank < best.globalRank ? result : best));
-
-const codeforcesUrl = ratings.find((rating) => rating.platform === "Codeforces")?.url;
-
 const stats: Array<{ value: string; icon: SocialName; label: string; url?: string }> = [
   ...ratings.map((rating) => ({
     value: rating.maxRating.toString(),
-    icon: platformIcons[rating.platform],
+    icon: rating.icon,
     label: `${rating.platform} · ${rating.title}`,
     url: rating.url,
   })),
-  { value: `#${bestCodeforces.globalRank}`, icon: "codeforces", label: "Best Codeforces global rank", url: codeforcesUrl },
+  {
+    value: `#${bestCodeforcesResult.globalRank}`,
+    icon: codeforces.icon,
+    label: "Best Codeforces global rank",
+    url: codeforces.url,
+  },
 ];
-
-function SectionHeading({
-  id,
-  title,
-  meta,
-  action,
-}: {
-  id: string;
-  title: string;
-  meta?: string;
-  action?: ReactNode;
-}) {
-  return (
-    <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <h2 id={id} className="text-lg font-semibold">
-        {title}
-      </h2>
-      {meta ? <p className="text-muted">{meta}</p> : null}
-      {action ? <div className="ml-auto text-sm">{action}</div> : null}
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -141,14 +113,7 @@ export default function Home() {
           </div>
         </div>
         <Block title="At a glance" className="flex-[1_1_320px]">
-          <dl className="text-sm">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex gap-4 border-b border-rule px-3 py-2.5 last:border-b-0">
-                <dt className="w-36 shrink-0 text-muted">{fact.label}</dt>
-                <dd className="min-w-0 font-medium">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <FactList facts={facts} labelClassName="w-36" />
         </Block>
       </section>
 

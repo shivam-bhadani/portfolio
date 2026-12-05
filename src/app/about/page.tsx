@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Block } from "@/components/Block";
 import { ButtonLink } from "@/components/Button";
 import { ExternalLink } from "@/components/ExternalLink";
+import { FactList, type Fact } from "@/components/FactList";
 import { PageShell } from "@/components/PageShell";
 import { SayHello } from "@/components/SayHello";
+import { SectionHeading } from "@/components/SectionHeading";
 import { SocialIcon, type SocialName } from "@/components/SocialIcons";
 import { Table, Td, Th } from "@/components/Table";
 import { areas } from "@/data/areas";
-import { contestResults, ratings } from "@/data/competitive";
+import { bestCodeforcesResult, codeforces, contestResults, ratings } from "@/data/competitive";
 import { experiences } from "@/data/experiences";
 import { formatMonth } from "@/lib/dates";
 import { cx } from "@/lib/cx";
@@ -22,11 +23,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const facts: Array<{ label: string; value: ReactNode }> = [
+const facts: Fact[] = [
   { label: "Role", value: "Software Development Engineer 2 at Zomato" },
   { label: "Education", value: "IIT Kanpur" },
   { label: "From", value: "Jharkhand, India" },
-  { label: "Codeforces", value: "Expert" },
+  { label: "Codeforces", value: codeforces.title },
   {
     label: "Elsewhere",
     value: (
@@ -39,47 +40,26 @@ const facts: Array<{ label: string; value: ReactNode }> = [
   },
 ];
 
-const bestCodeforces = contestResults
-  .filter((result) => result.contest.startsWith("Codeforces"))
-  .reduce((best, result) => (result.globalRank < best.globalRank ? result : best));
-
-const platformIcons: Record<string, SocialName> = {
-  Codeforces: "codeforces",
-  CodeChef: "codechef",
-  LeetCode: "leetcode",
-};
-
 const stats: Array<{ value: string; icon?: SocialName; label: string; detail: string; url?: string }> = [
   ...ratings.map((rating) => ({
     value: rating.maxRating.toString(),
-    icon: platformIcons[rating.platform],
+    icon: rating.icon,
     label: `${rating.platform} max rating`,
     detail: rating.title,
     url: rating.url,
   })),
   {
-    value: `#${bestCodeforces.globalRank}`,
-    icon: platformIcons.Codeforces,
+    value: `#${bestCodeforcesResult.globalRank}`,
+    icon: codeforces.icon,
     label: "Codeforces best global rank",
-    detail: bestCodeforces.contest.replace(/^Codeforces /, ""),
-    url: ratings.find((rating) => rating.platform === "Codeforces")?.url,
+    detail: bestCodeforcesResult.contest.replace(/^Codeforces /, ""),
+    url: codeforces.url,
   },
 ];
 
 const path = experiences
   .flatMap((experience) => experience.roles.map((role) => ({ ...role, company: experience.company })))
   .reverse();
-
-function SectionHeading({ id, title, meta }: { id: string; title: string; meta?: string }) {
-  return (
-    <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <h2 id={id} className="text-lg font-semibold">
-        {title}
-      </h2>
-      {meta ? <p className="text-muted">{meta}</p> : null}
-    </div>
-  );
-}
 
 export default function AboutPage() {
   return (
@@ -116,14 +96,7 @@ export default function AboutPage() {
         </div>
 
         <Block title="At a glance" className="flex-[1_1_300px]">
-          <dl className="text-sm">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex gap-4 border-b border-rule px-3 py-2.5 last:border-b-0">
-                <dt className="w-22 shrink-0 text-muted">{fact.label}</dt>
-                <dd className="min-w-0 font-medium">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <FactList facts={facts} labelClassName="w-22" />
         </Block>
       </div>
 
@@ -208,14 +181,15 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="path-title" className="mt-10">
-        <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 id="path-title" className="text-lg font-semibold">
-            Path so far
-          </h2>
-          <Link href="/experience" className="ml-auto text-sm">
-            Full experience <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <SectionHeading
+          id="path-title"
+          title="Path so far"
+          action={
+            <Link href="/experience">
+              Full experience <span aria-hidden="true">→</span>
+            </Link>
+          }
+        />
         <ol className="grid gap-y-5 lg:grid-cols-5 lg:gap-x-4">
           {path.map((step, index) => {
             const current = index === path.length - 1 && !step.end;

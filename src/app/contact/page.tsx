@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Block } from "@/components/Block";
 import { ButtonLink } from "@/components/Button";
 import { CopyButton } from "@/components/CopyButton";
 import { ExternalLink } from "@/components/ExternalLink";
+import { FactList, type Fact } from "@/components/FactList";
 import { LocalTime } from "@/components/LocalTime";
 import { Notice } from "@/components/Notice";
 import { MailIcon } from "@/components/MailIcon";
 import { PageShell } from "@/components/PageShell";
+import { SectionHeading } from "@/components/SectionHeading";
 import { SocialIcon, type SocialName } from "@/components/SocialIcons";
+import { codeforces } from "@/data/competitive";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,11 +21,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const facts: Array<{ label: string; value: ReactNode }> = [
+const facts: Fact[] = [
   { label: "Role", value: "Software Development Engineer 2 at Zomato" },
   { label: "Works across", value: "Backend, frontend, infrastructure and AI" },
   { label: "Education", value: "IIT Kanpur" },
-  { label: "Codeforces", value: "Expert" },
+  { label: "Codeforces", value: codeforces.title },
   { label: "Based in", value: "Gurugram, India" },
   { label: "Local time", value: <LocalTime timeZone="Asia/Kolkata" fallback="IST" /> },
 ];
@@ -49,17 +51,6 @@ const elsewhere: Array<{ name: SocialName; label: string; handle: string; href: 
     purpose: "Life away from the screen.",
   },
 ];
-
-function SectionHeading({ id, title, meta }: { id: string; title: string; meta?: string }) {
-  return (
-    <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <h2 id={id} className="text-lg font-semibold">
-        {title}
-      </h2>
-      {meta ? <p className="text-muted">{meta}</p> : null}
-    </div>
-  );
-}
 
 export default function ContactPage() {
   return (
@@ -130,14 +121,7 @@ export default function ContactPage() {
 
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3">
           <Block title="At a glance">
-            <dl className="text-sm">
-              {facts.map((fact) => (
-                <div key={fact.label} className="flex gap-4 border-b border-rule px-3 py-2.5 last:border-b-0">
-                  <dt className="w-24 shrink-0 text-muted">{fact.label}</dt>
-                  <dd className="min-w-0 font-medium">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <FactList facts={facts} labelClassName="w-24" />
           </Block>
           <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
             <Link href="/experience">

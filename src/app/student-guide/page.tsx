@@ -6,6 +6,7 @@ import { ExternalLink } from "@/components/ExternalLink";
 import { GuideList, TopicPanel, type TopicInfo } from "@/components/GuideIndex";
 import { Notice } from "@/components/Notice";
 import { PageShell } from "@/components/PageShell";
+import { SectionHeading } from "@/components/SectionHeading";
 import { getAllPosts, getStartHere, topics, type Topic } from "@/lib/posts";
 import { cx } from "@/lib/cx";
 import { site } from "@/lib/site";
@@ -96,12 +97,7 @@ export default function StudentGuidePage() {
       </section>
 
       <section aria-labelledby="all-title" className="mt-10">
-        <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 id="all-title" className="text-lg font-semibold">
-            All posts
-          </h2>
-          <p className="text-muted">Grouped by topic. Read time at 200 words per minute.</p>
-        </div>
+        <SectionHeading id="all-title" title="All posts" meta="Grouped by topic. Read time at 200 words per minute." />
         <GuideList posts={posts} items={items} />
       </section>
 

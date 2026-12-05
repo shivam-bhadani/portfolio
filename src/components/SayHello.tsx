@@ -4,6 +4,7 @@ import { ButtonLink } from "./Button";
 import { CopyButton } from "./CopyButton";
 import { ExternalLink } from "./ExternalLink";
 import { MailIcon } from "./MailIcon";
+import { SectionHeading } from "./SectionHeading";
 import { SocialIcon, type SocialName } from "./SocialIcons";
 
 const messageChannels: Array<{ name: SocialName; action: string; handle: string; href: string }> = [
@@ -20,15 +21,16 @@ const talkAbout: Array<{ title: string; body: string }> = [
 export function SayHello({ className }: { className?: string }) {
   return (
     <section aria-labelledby="contact-title" className={className}>
-      <div className="mb-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h2 id="contact-title" className="text-lg font-semibold">
-          Say hello
-        </h2>
-        <p className="text-muted">Email is the fastest way to reach me.</p>
-        <Link href="/contact" className="ml-auto text-sm">
-          Every way to reach me <span aria-hidden="true">→</span>
-        </Link>
-      </div>
+      <SectionHeading
+        id="contact-title"
+        title="Say hello"
+        meta="Email is the fastest way to reach me."
+        action={
+          <Link href="/contact">
+            Every way to reach me <span aria-hidden="true">→</span>
+          </Link>
+        }
+      />
       <div className="grid border-t border-b border-t-ink border-b-rule lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="flex min-w-0 flex-col py-5 lg:pr-8">
           <p className="max-w-prose text-lg">Let’s talk about the problem you’re solving.</p>
