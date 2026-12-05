@@ -60,9 +60,22 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
   const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
   const topicHref = `/student-guide?topic=${topicSlug(post.topic)}`;
   const hasToc = post.toc.length > 0;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", site.url).toString() },
+      { "@type": "ListItem", position: 2, name: "Student guide", item: new URL("/student-guide", site.url).toString() },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
 
   return (
     <PageShell current="guide">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
+      />
       <nav aria-label="Breadcrumb" translate="no" className="font-mono text-xs text-muted wrap-anywhere">
         <Link href="/student-guide">student-guide</Link> / {post.slug}
       </nav>
