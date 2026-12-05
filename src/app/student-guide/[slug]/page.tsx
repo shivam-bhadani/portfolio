@@ -7,7 +7,7 @@ import { PageShell } from "@/components/PageShell";
 import { PostToc, TocList } from "@/components/PostToc";
 import { Prose } from "@/components/Prose";
 import { SocialIcon } from "@/components/SocialIcons";
-import { getAllPosts, getPost, topicSlug, type PostMeta } from "@/lib/posts";
+import { getAllPosts, getPost, getRelated, topicSlug, type PostMeta } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -55,7 +55,8 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
   if (!post) notFound();
 
   const all = getAllPosts();
-  const related = all.filter((other) => other.topic === post.topic && other.slug !== post.slug);
+  const related = getRelated(post);
+  const relatedTitle = related.every((other) => other.topic === post.topic) ? `More in ${post.topic}` : "Related posts";
   const url = `${site.url}/student-guide/${post.slug}`;
   const shareX = `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}`;
   const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
@@ -147,7 +148,7 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
               <section aria-labelledby="related-title" className="mt-8 border border-rule text-sm">
                 <div className="flex h-9 items-center justify-between gap-3 border-b border-rule bg-wash px-3">
                   <h2 id="related-title" className="font-semibold">
-                    More in {post.topic}
+                    {relatedTitle}
                   </h2>
                   <Link href={topicHref} className="text-xs">
                     See all <span aria-hidden="true">→</span>

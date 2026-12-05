@@ -179,3 +179,19 @@ export function getPost(slug: string): Post | undefined {
   const { meta, body } = all[index];
   return { ...meta, ...render(body), prev: all[index - 1]?.meta, next: all[index + 1]?.meta };
 }
+
+const neighbourTopic: Record<Topic, Topic> = {
+  Interviews: "DSA",
+  "Job search": "Interviews",
+  DSA: "Interviews",
+  "Competitive programming": "DSA",
+  Backend: "Interviews",
+};
+
+export function getRelated(post: PostMeta, count = 3): PostMeta[] {
+  const others = getAllPosts().filter((other) => other.slug !== post.slug);
+  const sameTopic = others.filter((other) => other.topic === post.topic);
+  const neighbours = others.filter((other) => other.topic === neighbourTopic[post.topic]);
+  const rest = others.filter((other) => !sameTopic.includes(other) && !neighbours.includes(other));
+  return [...sameTopic, ...neighbours, ...rest].slice(0, count);
+}
