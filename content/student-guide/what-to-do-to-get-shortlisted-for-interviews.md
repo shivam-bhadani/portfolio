@@ -5,44 +5,68 @@ topic: "Job search"
 description: "Why shortlisting works differently at MNCs and startups for freshers, and what you can actually control at each."
 ---
 
-All the experiences here are for freshers and interns. If you are >= 1 yr experience, don't read this blog.
+This guide is for freshers and interns. If you have a year or more of experience, the patterns are different and most of this won't apply to you.
 
-There are two types of companies, MNCs and Startups. I observed different patterns for both.
+From what I have seen, shortlisting works very differently at MNCs and at startups. Knowing the difference tells you where to spend your effort.
 
-## MNCs
-Here, applications are in very large numbers, means for 50 openings at least 1 lakh+ students apply.
+## 1. MNCs: shortlisting is mostly luck
 
-According to my observation, resume doesn't matter here.
+MNCs get applications in huge numbers. For 50 openings, 1 lakh or more students can apply.
 
-Most influencers preach, this resume, that resume, this project etc got them interview, those things don't matter if you are fresher.
+At that scale, in my observation, your resume barely matters for a fresher:
 
-Weak resumes and strong resumes both have almost equal probability of shortlisting here.
+- **Resume quality:** weak and strong resumes get shortlisted at almost the same rate. A lot of influencers credit a particular resume format or project for their interview calls, but for freshers applying to MNCs, those things make little difference.
+- **Referrals:** with or without a referral, the chances are about the same. This is only true for freshers. For experienced candidates, referrals help a lot.
 
-Referral also doesn't work here. With or without referral both have almost equal probability.
+So when you apply through an MNC's career portal, with or without a referral, getting an interview comes down to luck. There is little you can do to change your odds there.
 
-You can't do anything to increase your chances. You only have to depend upon luck to get shortlisted here.
+## 2. MNCs: hiring challenges are your best shot
 
-Note: This is for freshers. For experienced, referral works a lot. But this blog is only for freshers.
+The easier way into these companies is through their off-campus hiring challenges, such as hackathons and coding contests. If you perform well, you have a good chance of getting an interview.
 
-Applying directly on career portal (with or without referral doesn't matter) can fetch you interview based on only luck.
+These challenges also get a huge number of applicants, so luck still plays a part. But unlike the career portal, your result depends on something you control: how well you perform.
 
-But the other way (and easiest way) to get into these companies is when they organise some offcampus hiring pool (hackathon/ coding contest). If you perform good in them then there are high chances that you will get interviews. Applications are in huge no. here also. So, a lot of luck involved here also but it is relatively easier than career portal because here you have some things on your hand to control.
+Find these challenges on the sites listed in [how to search and apply for off-campus jobs](/student-guide/how-to-search-and-apply-for-off-campus-jobs-and-internships).
 
-## Startups
-Number of startups that hire are a lot more than MNCs and pay is equally good. Getting interviews here is a lot easier than MNCs.
+## 3. Startups: where your skills count
 
-If your college doesn't have oncampus placement then focus on startups.
+Far more startups are hiring than MNCs, and many pay just as well. Getting interviews at startups is much easier.
 
-They generally hire based on "Dev" skills. So, focus on building good projects.
+**If your college doesn't have on-campus placements, focus on startups.**
 
-If you are applying for startups then try to apply on those which don't get viral on telegram. Because if an opening gets viral on telegram then again it will get 1 lakh+ spam applies and your resume will get lost in the crowd.
+Startups usually hire for development skills, so build good projects. Here, unlike at MNCs, your skills and your resume matter a lot.
 
-Then, the next question may be, how to find those startups which are hiring? In my off-campus blog, I shared some websites like ycombinator, wellfound, indeed etc. You can check on them and u can find many sites on internet which post openings (try to research it by yourself). Directly apply on those portals. But to increase chances after applying, u can ping employees / founders from those startups on LinkedIn/ email with your resume and skills. Here, skills and resume matter a lot. If u genuinely have good skills then you may get reply otherwise you will get ignored.
+## 4. Apply where the crowd isn't
 
-Also, try to message senior engineers that are working in random startups on LinkedIn. Messaging MNCs engineers might not help you because their company has a systematic way of hiring which involves HR/ shortlisting etc as I mentioned in MNC section.
+Avoid openings that have gone viral on Telegram. Once an opening spreads there, it also gets 1 lakh or more low-effort applications, and your resume gets lost in the crowd.
 
-Make a message template which is short and simple with your skills and resume and send this to at least 50-100 random startup engineers daily on LinkedIn.
+Look for startups hiring on sites like Y Combinator, Wellfound and Indeed. My [off-campus guide](/student-guide/how-to-search-and-apply-for-off-campus-jobs-and-internships) lists more, and there are many others online worth finding yourself. Apply directly on those sites.
 
-You only need one opportunity to get a job. Do a lot of hard work in applying/ messaging daily, then there are very high chances that you will get that opportunity in 2-4 months.
+## 5. Message founders and engineers directly
 
-All the best
+Applying is only the first step. To raise your chances, message employees and founders of the startup on LinkedIn or by email, with your resume and your skills.
+
+Whether you get a reply depends on your skills. If they are genuinely good, people respond. If not, you will be ignored.
+
+Go beyond the companies you applied to:
+
+- **Message senior engineers at startups on LinkedIn,** even at startups you haven't applied to.
+- **Don't expect much from messaging MNC engineers.** MNCs hire through a fixed process of HR screening and shortlisting, as described above, so an engineer there usually can't move your application.
+
+Write a short, simple message template with your skills and a link to your resume. Send it to **at least 50 to 100 startup engineers on LinkedIn every day.**
+
+## 6. Share your work in public
+
+Messaging people works better when they already know your work. Share what you build on X (Twitter) and LinkedIn, so founders and engineers can see your skills before you ever message them.
+
+- **Post demo videos** of your projects working.
+- **Write about your polished projects:** what they do, the hard problem you solved, and what you learned.
+- **Don't post beginner content.** Skip "100 days of code" challenges and "Day 1: learned loops" posts. They make you look like a beginner, not someone worth hiring.
+
+Share only a polished end product. When everything you post is finished and impressive, people take you seriously, and founders and recruiters start reaching out to you. For more, read [show your work on X and LinkedIn](/student-guide/how-to-search-and-apply-for-off-campus-jobs-and-internships#1-show-your-work-on-x-and-linkedin).
+
+## 7. Keep at it every day
+
+You only need one opportunity to get a job. If you put in the work of applying and messaging every day, there is a very good chance that opportunity comes within 2 to 4 months.
+
+All the best.
