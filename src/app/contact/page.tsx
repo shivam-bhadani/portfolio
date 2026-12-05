@@ -26,7 +26,7 @@ const facts: Fact[] = [
   { label: "Works across", value: "Backend, frontend, infrastructure and AI" },
   { label: "Education", value: "IIT Kanpur" },
   { label: "Codeforces", value: codeforces.title },
-  { label: "Based in", value: "Gurugram, India" },
+  { label: "Based in", value: site.location },
   { label: "Local time", value: <LocalTime timeZone="Asia/Kolkata" fallback="IST" /> },
 ];
 

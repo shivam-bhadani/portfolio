@@ -13,6 +13,6 @@ export default function Image() {
     titleSize: 72,
     subtitle: "Software Development Engineer 2 at Zomato. Reach me by email, LinkedIn or X.",
     footerLeft: "shivambhadani.com/contact",
-    footerRight: "Gurugram, India",
+    footerRight: site.location,
   });
 }

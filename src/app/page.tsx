@@ -55,7 +55,7 @@ const websiteJsonLd = {
 const facts: Fact[] = [
   { label: "Current designation", value: `SDE 2 at ${experiences[0].company}` },
   { label: "Education", value: "IIT Kanpur" },
-  { label: "Based in", value: "Gurugram, India" },
+  { label: "Based in", value: site.location },
   { label: "Codeforces", value: `${codeforces.title} · ${codeforces.maxRating}` },
 ];
 

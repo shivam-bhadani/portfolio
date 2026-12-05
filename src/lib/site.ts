@@ -1,6 +1,7 @@
 export const site = {
   name: "Shivam Bhadani",
   url: "https://www.shivambhadani.com",
+  location: "Gurugram, India",
   email: "shivambhadani28@gmail.com",
   medium: "https://medium.com/@shivambhadani_",
   github: "https://github.com/shivam-bhadani",
