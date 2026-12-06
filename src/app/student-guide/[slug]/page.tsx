@@ -130,7 +130,7 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
 
           <div className="max-w-(--container-prose) text-md">
             <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 border-t border-rule pt-4 text-sm">
-              <p className="mr-2 font-medium text-muted">Share this post</p>
+              <p className="basis-full font-medium text-muted sm:mr-2 sm:basis-auto">Share this post</p>
               <CopyButton label="Copy link" copiedMessage="Link is on your clipboard." value={url} />
               <ButtonLink href={shareX}>
                 <SocialIcon name="x" className="size-3.5 shrink-0" />
