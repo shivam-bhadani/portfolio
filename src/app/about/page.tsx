@@ -72,21 +72,24 @@ export default function AboutPage() {
             A generalist engineer who works wherever the problem is.
           </h1>
           <div className="mt-5 flex max-w-prose flex-col gap-3 text-md">
-            <p>I’m {site.name}, a software engineer from Jharkhand, India. I graduated from IIT Kanpur.</p>
             <p>
-              I spent a lot of college on competitive programming. Now I’m a Software Development Engineer 2 at Zomato,
-              and I work across backend, frontend, infrastructure and AI. I’m drawn to how large systems stay fast and
-              reliable under real traffic, and to how AI is changing what software can do, from models that reason to
-              agents that act.
+              I’m {site.name}, a software engineer from Jharkhand, India. I graduated from IIT Kanpur in 2024. There I spent my
+              spare hours on competitive programming and on building across backend, frontend, infrastructure and
+              Web3. Trying a bit of everything gave me a working feel for most of tech.
+            </p>
+            <p>
+              Today I’m a Software Development Engineer 2 at Zomato, where I still work across the stack, now with
+              AI in the mix. I care most about two things: keeping large systems fast and reliable under real traffic, and
+              how AI is changing what software can do, from models that reason to agents that act.
             </p>
             <p>
               In my free time I write <ExternalLink href={site.medium}>tech blogs</ExternalLink>, read AI research
-              papers, and keep the student guide on this site up to date so juniors don’t have to learn placement prep
-              the hard way. If any of it helped you, you can <Link href="/support">buy me a coffee</Link>.
+              papers, and maintain the student guide on this site so juniors don’t have to learn placement prep the
+              hard way. If it helped you, you can <Link href="/support">buy me a coffee</Link>.
             </p>
             <p>
-              Away from code, I watch a lot of <ExternalLink href={site.anilist}>anime</ExternalLink>. I’m also a big
-              football fan and support Real Madrid and Manchester United.
+              Away from the keyboard, I watch a lot of <ExternalLink href={site.anilist}>anime</ExternalLink> and
+              follow football closely, cheering for Real Madrid and Manchester United.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
