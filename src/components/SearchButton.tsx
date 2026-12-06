@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { openSearchEvent } from "@/lib/events";
+import { openSearchEvent, prefetchSearchEvent } from "@/lib/events";
 
 function subscribe() {
   return () => {};
@@ -18,6 +18,8 @@ export function SearchButton() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(openSearchEvent))}
+      onPointerEnter={() => window.dispatchEvent(new Event(prefetchSearchEvent))}
+      onFocus={() => window.dispatchEvent(new Event(prefetchSearchEvent))}
       className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-rule pr-1.5 pl-3 text-sm text-muted transition-colors hover:border-control hover:text-ink"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-[1.75] [stroke-linecap:round]">

@@ -4,13 +4,34 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import type { Command } from "@/lib/commands";
 import { cx } from "@/lib/cx";
-import { openChatEvent, openSearchEvent } from "@/lib/events";
-import { highlight, index as indexFields, rankAll } from "@/lib/search";
+import { openChatEvent, openSearchEvent, prefetchSearchEvent } from "@/lib/events";
+import type { SearchEntry } from "@/lib/searchIndex";
+import { hasTerms, highlight, index as indexFields, rankAll, snippet, type Indexed } from "@/lib/search";
 import { site } from "@/lib/site";
 import { toggleTheme } from "@/lib/theme";
 import { ToastRegion, type ToastState } from "./Toast";
 
-const groups: Command["group"][] = ["Pages", "Actions", "Student guide", "Links"];
+const groups: Command["group"][] = ["Recent", "Pages", "Actions", "Student guide", "In content", "Links"];
+const recentKey = "search-recent";
+const maxRecent = 4;
+const maxSectionResults = 6;
+
+function readRecent(): string[] {
+  try {
+    const value = JSON.parse(localStorage.getItem(recentKey) ?? "[]");
+    return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function remember(id: string) {
+  try {
+    localStorage.setItem(recentKey, JSON.stringify([id, ...readRecent().filter((other) => other !== id)].slice(0, maxRecent)));
+  } catch {}
+}
+
+type LoadedSections = { sections: SearchEntry[]; indexed: Indexed[] };
 
 function Highlighted({ text, query }: { text: string; query: string }) {
   return highlight(text, query).map((part, index) =>
@@ -32,6 +53,9 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [toast, setToast] = useState<ToastState>(null);
+  const [recent, setRecent] = useState<string[]>([]);
+  const [content, setContent] = useState<LoadedSections | null>(null);
+  const loading = useRef(false);
 
   const indexed = useMemo(
     () =>
@@ -48,22 +72,75 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
   );
 
   const results = useMemo(() => {
-    const ranked = rankAll(commands, indexed, query);
-    if (!query.trim()) {
-      ranked.sort(
-        (a, b) => groups.indexOf(a.item.group) - groups.indexOf(b.item.group) || a.position - b.position,
+    if (!hasTerms(query)) {
+      const byId = new Map(commands.map((command) => [command.id, command]));
+      const recents = recent
+        .map((id) => byId.get(id))
+        .filter((command): command is Command => !!command)
+        .map((command): Command => ({ ...command, id: `recent-${command.id}`, group: "Recent" }));
+      const rest = [...commands].sort(
+        (a, b) => groups.indexOf(a.group) - groups.indexOf(b.group) || commands.indexOf(a) - commands.indexOf(b),
       );
+      return [...recents, ...rest];
     }
-    return ranked.map((entry) => entry.item);
-  }, [commands, indexed, query]);
+    const ranked = rankAll(commands, indexed, query).map((entry) => ({ item: entry.item, score: entry.score }));
+    const top = ranked[0]?.score ?? 0;
+    const seen = new Set<string>();
+    const sectionHits = content
+      ? rankAll(content.sections, content.indexed, query, 0.5)
+          .filter((entry) => {
+            const key = entry.item.href;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          })
+          .slice(0, maxSectionResults)
+          .map(
+            (entry): Command => ({
+              id: `section-${entry.item.href}`,
+              group: "In content",
+              label: entry.item.heading ?? entry.item.title,
+              hint: entry.item.heading ? entry.item.title : undefined,
+              snippet: snippet(entry.item.text, query),
+              href: entry.item.href,
+            }),
+          )
+      : [];
+    const strong = ranked.filter((entry) => entry.score >= top * 0.35).map((entry) => entry.item);
+    return [...strong, ...sectionHits];
+  }, [commands, indexed, query, recent, content]);
+
+  const loadContent = useCallback(async () => {
+    if (loading.current) return;
+    loading.current = true;
+    try {
+      const response = await fetch("/search-index.json");
+      if (!response.ok) throw new Error();
+      const sections: SearchEntry[] = await response.json();
+      setContent({
+        sections,
+        indexed: sections.map((section) =>
+          indexFields([
+            { text: section.heading ?? "", weight: 1.2 },
+            { text: section.title, weight: 0.6 },
+            { text: section.text, weight: 0.5, fuzzy: false },
+          ]),
+        ),
+      });
+    } catch {
+      loading.current = false;
+    }
+  }, []);
 
   const open = useCallback(() => {
     if (dialog.current?.open) return;
     setQuery("");
     setActive(0);
+    setRecent(readRecent());
+    loadContent();
     dialog.current?.showModal();
     field.current?.focus();
-  }, []);
+  }, [loadContent]);
 
   function close() {
     dialog.current?.close();
@@ -71,6 +148,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
 
   useEffect(() => {
     function onKey(event: globalThis.KeyboardEvent) {
+      if (event.key === "Meta" || event.key === "Control") loadContent();
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         if (dialog.current?.open) close();
@@ -79,11 +157,13 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
     }
     window.addEventListener("keydown", onKey);
     window.addEventListener(openSearchEvent, open);
+    window.addEventListener(prefetchSearchEvent, loadContent);
     return () => {
+      window.removeEventListener(prefetchSearchEvent, loadContent);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(openSearchEvent, open);
     };
-  }, [open]);
+  }, [open, loadContent]);
 
   useEffect(() => {
     list.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });
@@ -97,6 +177,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
 
   async function run(command: Command) {
     close();
+    if (command.group !== "In content") remember(command.id.replace(/^recent-/, ""));
     if ("href" in command) {
       if (command.external) window.open(command.href, "_blank", "noopener,noreferrer");
       else router.push(command.href);
@@ -160,12 +241,32 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
           />
         </div>
 
+        <p role="status" aria-live="polite" className="sr-only">
+          {hasTerms(query) ? `${results.length} ${results.length === 1 ? "result" : "results"}` : ""}
+        </p>
+
         <ul ref={list} id="command-list" role="listbox" aria-label="Results" className="max-h-[min(400px,60vh)] overflow-y-auto p-2">
           {results.length === 0 ? (
-            <li className="px-3 py-8 text-center text-sm text-muted">No results for “{query}”</li>
+            <li className="flex flex-col items-center gap-3 px-3 py-8 text-center text-sm text-muted">
+              No results for “{query}”
+              <button
+                type="button"
+                onClick={() => {
+                  close();
+                  window.dispatchEvent(new Event(openChatEvent));
+                }}
+                className="cursor-pointer rounded-control border border-rule px-3 py-1.5 text-ink hover:border-control hover:bg-wash"
+              >
+                Ask the AI assistant instead
+              </button>
+            </li>
           ) : null}
           {results.map((command, index) => {
-            const heading = !query && command.group !== results[index - 1]?.group ? command.group : undefined;
+            const searching = hasTerms(query);
+            const heading =
+              command.group !== results[index - 1]?.group && (!searching || command.group === "In content")
+                ? command.group
+                : undefined;
             return (
               <li key={command.id} role="presentation">
                 {heading ? (
@@ -185,10 +286,17 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
                     index === active && "bg-selected",
                   )}
                 >
-                  <span className="min-w-0 truncate">
-                    <Highlighted text={command.label} query={query} />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate">
+                      <Highlighted text={command.label} query={query} />
+                    </span>
+                    {command.snippet ? (
+                      <span className="mt-0.5 line-clamp-2 text-xs text-muted">
+                        <Highlighted text={command.snippet} query={query} />
+                      </span>
+                    ) : null}
                   </span>
-                  <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
+                  <span className="flex shrink-0 items-center gap-2 self-start pt-0.5 text-xs text-muted">
                     {command.hint ? <span className="max-w-[24ch] truncate">{command.hint}</span> : null}
                     {"external" in command && command.external ? <span aria-hidden="true">↗</span> : null}
                     {index === active ? <span aria-hidden="true">↵</span> : null}

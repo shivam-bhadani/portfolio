@@ -5,11 +5,12 @@ export type CommandAction = "copy-email" | "open-chat" | "toggle-theme";
 
 export type Command = {
   id: string;
-  group: "Pages" | "Actions" | "Student guide" | "Links";
+  group: "Recent" | "Pages" | "Actions" | "Student guide" | "In content" | "Links";
   label: string;
   hint?: string;
   keywords?: string;
   headings?: string;
+  snippet?: string;
 } & ({ href: string; external?: boolean } | { action: CommandAction });
 
 export function commands(): Command[] {

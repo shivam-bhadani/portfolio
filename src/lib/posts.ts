@@ -195,3 +195,32 @@ export function getRelated(post: PostMeta, count = 3): PostMeta[] {
   const rest = others.filter((other) => !sameTopic.includes(other) && !neighbours.includes(other));
   return [...sameTopic, ...neighbours, ...rest].slice(0, count);
 }
+
+export type SearchSection = { slug: string; title: string; id?: string; heading?: string; text: string };
+
+export function getSearchSections(): SearchSection[] {
+  return load().flatMap(({ meta, body }) => {
+    const processor = unified().use(remarkParse).use(remarkRehype).use(rehypeSlug).use(numberHeadings);
+    const tree = processor.runSync(processor.parse(body)) as Root;
+    const sections: SearchSection[] = [{ slug: meta.slug, title: meta.title, text: "" }];
+    for (const node of tree.children) {
+      if (isElement(node) && node.tagName === "h2") {
+        const [first, ...rest] = node.children;
+        const numbered = first && isElement(first) && first.tagName === "span";
+        sections.push({
+          slug: meta.slug,
+          title: meta.title,
+          id: String(node.properties.id ?? ""),
+          heading: (numbered ? rest.map(textOf).join("") : textOf(node)).trim(),
+          text: "",
+        });
+        continue;
+      }
+      const text = textOf(node).replace(/\s+/g, " ").trim();
+      if (text) sections[sections.length - 1].text += `${text} `;
+    }
+    return sections
+      .map((section) => ({ ...section, text: section.text.trim() }))
+      .filter((section) => section.text || section.heading);
+  });
+}

@@ -62,23 +62,23 @@ function acronym(tokens: string[]) {
   return tokens.map((token) => token[0]).join("");
 }
 
-function termScore(term: string, tokens: string[], joined: string) {
+function termScore(term: string, tokens: string[], joined: string, fuzzy: boolean) {
   let best = 0;
   for (const token of tokens) {
     if (token === term) return 10;
     if (token.startsWith(term)) best = Math.max(best, 8);
     else if (term.length >= 3 && token.includes(term)) best = Math.max(best, 5);
-    else if (term.length >= 4 && withinOneEdit(term, token.slice(0, term.length + 1))) best = Math.max(best, 4);
-    else if (term.length >= 4 && withinOneEdit(term, token)) best = Math.max(best, 4);
+    else if (fuzzy && term.length >= 4 && withinOneEdit(term, token.slice(0, term.length + 1))) best = Math.max(best, 4);
+    else if (fuzzy && term.length >= 4 && withinOneEdit(term, token)) best = Math.max(best, 4);
   }
-  if (!best && term.length >= 2 && acronym(tokens).includes(term)) best = 6;
-  if (!best && term.length >= 3 && joined.includes(term)) best = 3;
+  if (!best && fuzzy && term.length >= 2 && acronym(tokens).includes(term)) best = 6;
+  if (!best && fuzzy && term.length >= 3 && joined.includes(term)) best = 3;
   return best;
 }
 
-export type Field = { text: string; weight: number };
+export type Field = { text: string; weight: number; fuzzy?: boolean };
 
-export type Indexed = { fields: Array<{ tokens: string[]; joined: string; weight: number }> };
+export type Indexed = { fields: Array<{ tokens: string[]; joined: string; weight: number; fuzzy: boolean }> };
 
 export function index(fields: Field[]): Indexed {
   return {
@@ -86,7 +86,7 @@ export function index(fields: Field[]): Indexed {
       .filter((field) => field.text)
       .map((field) => {
         const tokens = words(field.text);
-        return { tokens, joined: tokens.join(""), weight: field.weight };
+        return { tokens, joined: tokens.join(""), weight: field.weight, fuzzy: field.fuzzy ?? true };
       }),
   };
 }
@@ -100,7 +100,7 @@ export function score(item: Indexed, query: string) {
     let best = 0;
     for (const field of item.fields) {
       for (const option of options) {
-        const value = Math.min(...option.map((part) => termScore(part, field.tokens, field.joined)));
+        const value = Math.min(...option.map((part) => termScore(part, field.tokens, field.joined, field.fuzzy)));
         best = Math.max(best, value * field.weight * (option[0] === term ? 1 : 0.8));
       }
     }
@@ -113,13 +113,17 @@ export function score(item: Indexed, query: string) {
 }
 
 export function highlight(text: string, query: string) {
-  const terms = words(query).filter((term) => term.length >= 2);
+  const terms = [...new Set(expand(query))].filter((term) => term.length >= 2).sort((x, y) => y.length - x.length);
   if (terms.length === 0) return [{ text, match: false }];
   const pattern = new RegExp(`(${terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
   return text
     .split(pattern)
     .filter(Boolean)
     .map((part) => ({ text: part, match: terms.includes(part.toLowerCase()) }));
+}
+
+export function hasTerms(query: string) {
+  return words(query).length > 0;
 }
 
 export function rankAll<T>(items: T[], indexed: Indexed[], query: string, minRatio = 0.35) {
@@ -130,4 +134,22 @@ export function rankAll<T>(items: T[], indexed: Indexed[], query: string, minRat
   scored.sort((a, b) => b.score - a.score || a.position - b.position);
   const top = scored[0]?.score ?? 0;
   return scored.filter((entry) => entry.score >= top * minRatio);
+}
+
+export function expand(query: string) {
+  return words(query).flatMap((term) => [term, ...(synonyms[term] ?? []).flatMap((synonym) => synonym.split(" "))]);
+}
+
+export function snippet(text: string, query: string, radius = 70) {
+  const lower = text.toLowerCase();
+  const positions = expand(query)
+    .filter((term) => term.length >= 2)
+    .map((term) => lower.search(new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`)))
+    .filter((position) => position >= 0);
+  if (positions.length === 0) return text.length > radius * 2 ? `${text.slice(0, radius * 2).trimEnd()}…` : text;
+  const at = Math.min(...positions);
+  const start = Math.max(0, text.lastIndexOf(" ", Math.max(0, at - radius)) + 1);
+  const endSpace = text.indexOf(" ", Math.min(text.length, at + radius));
+  const end = endSpace === -1 ? text.length : endSpace;
+  return `${start > 0 ? "…" : ""}${text.slice(start, end).trim()}${end < text.length ? "…" : ""}`;
 }
