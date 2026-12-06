@@ -84,6 +84,17 @@ function externalLinks() {
   return () => visit;
 }
 
+function focusableCode() {
+  const visit = (node: Root | Element) => {
+    for (const child of node.children) {
+      if (!isElement(child)) continue;
+      if (child.tagName === "pre") child.properties.tabIndex = 0;
+      visit(child);
+    }
+  };
+  return () => visit;
+}
+
 function collectToc(toc: TocEntry[]) {
   return () => (tree: Root) => {
     for (const node of tree.children) {
@@ -109,6 +120,7 @@ function render(markdown: string) {
     .use(numberHeadings)
     .use(collectToc(toc))
     .use(externalLinks())
+    .use(focusableCode())
     .use(rehypeStringify)
     .processSync(markdown)
     .toString();

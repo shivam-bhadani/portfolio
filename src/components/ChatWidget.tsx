@@ -82,6 +82,8 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
   const [busy, setBusy] = useState(false);
   const log = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
 
   useEffect(() => {
     let dismissed = false;
@@ -110,8 +112,31 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
   }, [messages]);
 
   useEffect(() => {
-    if (open) field.current?.focus();
+    if (open) {
+      field.current?.focus();
+      return;
+    }
+    if (restoreFocus.current) {
+      restoreFocus.current = false;
+      launcher.current?.focus();
+    }
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.querySelector("dialog[open]")) return;
+      closeChat();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  function closeChat() {
+    restoreFocus.current = true;
+    setOpen(false);
+  }
 
   function dismissTeaser() {
     setTeaser(false);
@@ -198,7 +223,7 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
             </div>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={closeChat}
               className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted hover:bg-selected hover:text-ink"
             >
               <span className="sr-only">Close chat</span>
@@ -275,7 +300,7 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
           <div className="border-t border-rule px-3 pt-3 pb-2">
             <form
               onSubmit={send}
-              className="flex items-center gap-2 rounded-full border border-control bg-paper py-1 pr-1 pl-4 transition-colors focus-within:border-ink"
+              className="flex items-center gap-2 rounded-full border border-control bg-paper py-1 pr-1 pl-4 transition-colors focus-within:border-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-link"
             >
               <label htmlFor="chat-input" className="sr-only">
                 Your question
@@ -330,6 +355,7 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
           ) : null}
           <button
             type="button"
+            ref={launcher}
             aria-expanded={false}
             onClick={openChat}
             className="group/bot relative cursor-pointer rounded-full shadow-float transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

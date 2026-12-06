@@ -5,7 +5,7 @@ type TableProps = ComponentPropsWithoutRef<"table"> & { caption?: ReactNode };
 
 export function Table({ caption, className, children, ...props }: TableProps) {
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={typeof caption === "string" ? caption : "Table"}>
       <table
         className={cx("w-full border-collapse [&_tbody_tr:last-child_td]:border-b-0", className)}
         {...props}
