@@ -144,6 +144,11 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
               </ButtonLink>
             </div>
 
+            <p className="mt-4 text-sm text-muted">
+              Found this useful? You can <Link href="/support">buy me a coffee</Link>{" "}
+              <span aria-hidden="true">☕</span>
+            </p>
+
             {related.length > 0 ? (
               <section aria-labelledby="related-title" className="mt-8 overflow-hidden rounded-card border border-rule text-sm">
                 <div className="flex h-9 items-center justify-between gap-3 border-b border-rule bg-wash px-3">

@@ -108,6 +108,11 @@ export default function StudentGuidePage() {
         DM me on <ExternalLink href={site.x}>X</ExternalLink>, or find every way to reach me on the{" "}
         <Link href="/contact">contact page</Link>.
       </Notice>
+
+      <p className="mt-6 text-sm text-muted">
+        The guide is free, and always will be. If it helped, you can <Link href="/support">buy me a coffee</Link>{" "}
+        <span aria-hidden="true">☕</span>
+      </p>
     </PageShell>
   );
 }

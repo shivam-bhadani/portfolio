@@ -82,7 +82,7 @@ export default function AboutPage() {
             <p>
               In my free time I write <ExternalLink href={site.medium}>tech blogs</ExternalLink>, read AI research
               papers, and keep the student guide on this site up to date so juniors don’t have to learn placement prep
-              the hard way.
+              the hard way. If any of it helped you, you can <Link href="/support">buy me a coffee</Link>.
             </p>
             <p>
               Away from code, I watch a lot of <ExternalLink href={site.anilist}>anime</ExternalLink>. I’m also a big

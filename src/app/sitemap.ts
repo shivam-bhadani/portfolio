@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
 
-const pages = ["/", "/about", "/experience", "/student-guide", "/contact"];
+const pages = ["/", "/about", "/experience", "/student-guide", "/contact", "/support"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

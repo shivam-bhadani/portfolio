@@ -263,9 +263,14 @@ export default function Home() {
           title="Writing"
           meta="In my free time: backend and infrastructure, from first principles."
           action={
-            <ExternalLink href={site.medium}>
-              All on Medium <span aria-hidden="true">↗</span>
-            </ExternalLink>
+            <span className="flex flex-wrap items-baseline gap-x-4">
+              <Link href="/support" className="text-muted hover:text-ink">
+                Buy me a coffee <span aria-hidden="true">☕</span>
+              </Link>
+              <ExternalLink href={site.medium}>
+                All on Medium <span aria-hidden="true">↗</span>
+              </ExternalLink>
+            </span>
           }
         />
         <div className="grid border-t border-b border-t-ink border-b-rule lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

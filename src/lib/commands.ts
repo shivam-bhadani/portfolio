@@ -19,6 +19,7 @@ export function commands(): Command[] {
     { id: "action-chat", group: "Actions", label: "Ask the AI assistant", keywords: "chat bot question", action: "open-chat" },
     { id: "action-email", group: "Actions", label: "Copy email address", hint: site.email, keywords: "contact mail", action: "copy-email" },
     { id: "action-resume", group: "Actions", label: "Open resume", keywords: "cv pdf", href: site.resume, external: true },
+    { id: "action-support", group: "Actions", label: "Buy me a coffee", keywords: "support donate tip upi sponsor", href: "/support" },
     { id: "action-theme", group: "Actions", label: "Toggle dark mode", keywords: "theme light dark", action: "toggle-theme" },
     ...getAllPosts().map(
       (post): Command => ({

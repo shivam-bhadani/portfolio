@@ -27,6 +27,11 @@ const pages = [
     title: "Contact",
     description: "Reach Shivam Bhadani by email, LinkedIn or X.",
   },
+  {
+    path: "/support",
+    title: "Support",
+    description: "Optional ways to thank Shivam Bhadani for his free writing: UPI from India, GitHub Sponsors from anywhere.",
+  },
 ];
 
 function link(path: string, title: string, description: string) {
