@@ -20,7 +20,7 @@ export function SearchButton() {
       onClick={() => window.dispatchEvent(new Event(openSearchEvent))}
       onPointerEnter={() => window.dispatchEvent(new Event(prefetchSearchEvent))}
       onFocus={() => window.dispatchEvent(new Event(prefetchSearchEvent))}
-      className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-rule pr-1.5 pl-3 text-sm text-muted transition-colors hover:border-control hover:text-ink"
+      className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-rule px-3 text-sm sm:pr-1.5 text-muted transition-colors hover:border-control hover:text-ink"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-[1.75] [stroke-linecap:round]">
         <circle cx="11" cy="11" r="6.5" />
