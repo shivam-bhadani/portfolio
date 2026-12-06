@@ -133,7 +133,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
         ref={dialog}
         aria-label="Search the site"
         onClick={(event) => event.target === dialog.current && close()}
-        className="m-auto mt-[12vh] w-[min(560px,calc(100vw-32px))] max-w-none overflow-hidden rounded-[16px] border border-rule bg-paper p-0 text-ink shadow-float backdrop:bg-black/40 backdrop:backdrop-blur-[2px] open:animate-toast-in"
+        className="m-auto mt-[12vh] w-[min(560px,calc(100vw-32px))] max-w-none overflow-hidden rounded-float border border-rule bg-paper p-0 text-ink shadow-float backdrop:bg-black/40 backdrop:backdrop-blur-[2px] open:animate-toast-in"
       >
         <div className="flex items-center gap-3 border-b border-rule px-4">
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5 shrink-0 fill-none stroke-current stroke-[1.75] text-muted [stroke-linecap:round]">
@@ -181,7 +181,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
                   onMouseMove={() => setActive(index)}
                   onClick={() => run(command)}
                   className={cx(
-                    "flex cursor-pointer items-center justify-between gap-4 rounded-[10px] px-3 py-2 text-sm",
+                    "flex cursor-pointer items-center justify-between gap-4 rounded-control px-3 py-2 text-sm",
                     index === active && "bg-selected",
                   )}
                 >

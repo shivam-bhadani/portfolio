@@ -161,7 +161,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="areas-title" className="mt-10">
         <SectionHeading id="areas-title" title="What I work on" meta="Not tied to one stack." />
-        <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
           {areas.map((area, index) => (
             <li
               key={area.area}

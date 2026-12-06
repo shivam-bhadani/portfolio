@@ -69,7 +69,7 @@ export default function ContactPage() {
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <MailIcon className="size-4.5 shrink-0 text-ink-soft" />
                 <span className="font-semibold">Email</span>
-                <span className="border border-rule bg-wash px-1.5 font-mono text-xs leading-5 font-medium tracking-wide text-muted uppercase">
+                <span className="rounded-control border border-rule bg-wash px-1.5 font-mono text-xs leading-5 font-medium tracking-wide text-muted uppercase">
                   Best for work
                 </span>
               </div>
@@ -158,7 +158,7 @@ export default function ContactPage() {
 
       <section aria-labelledby="elsewhere-title" className="mt-10">
         <SectionHeading id="elsewhere-title" title="Elsewhere" />
-        <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2">
+        <ul className="grid gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2">
           {elsewhere.map((channel) => (
             <li key={channel.name} className="flex bg-paper">
               <ExternalLink

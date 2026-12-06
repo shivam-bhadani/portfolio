@@ -75,7 +75,7 @@ export default function NotFound() {
 
       <section aria-labelledby="pages-title" className="mt-9">
         <SectionHeading id="pages-title" title="Try one of these" meta="Every page on the site." />
-        <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
           {destinations.map((destination, index) => (
             <li
               key={destination.href}
@@ -122,7 +122,7 @@ export default function NotFound() {
             <p className="text-sm text-muted">{featuredArticle.summary}</p>
             <ul className="mt-1 flex flex-wrap gap-1.5">
               {featuredArticle.covers.slice(0, 6).map((topic) => (
-                <li key={topic} className="border border-rule bg-paper px-2 py-0.5 text-xs text-ink-soft">
+                <li key={topic} className="rounded-control border border-rule bg-paper px-2 py-0.5 text-xs text-ink-soft">
                   {topic}
                 </li>
               ))}

@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a
           href="#main"
-          className="sr-only z-10 border border-ink bg-paper px-3 py-1.5 text-sm text-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-4"
+          className="sr-only z-10 rounded-control border border-ink bg-paper px-3 py-1.5 text-sm text-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-4"
         >
           Skip to content
         </a>

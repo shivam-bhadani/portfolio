@@ -144,7 +144,7 @@ export default function Home() {
             </Link>
           }
         />
-        <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
           {areas.map((area, index) => (
             <li
               key={area.area}
@@ -213,7 +213,7 @@ export default function Home() {
 
         <section aria-labelledby="cp-title" className="min-w-0 flex-[1_1_300px]">
           <SectionHeading id="cp-title" title="Competitive programming" />
-          <ul className="grid grid-cols-2 gap-px border border-rule bg-rule">
+          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-rule bg-rule">
             {stats.map((stat) => {
               const content = (
                 <>
@@ -279,7 +279,7 @@ export default function Home() {
               <p className="text-xs font-medium text-muted">Covers {featuredArticle.sections} sections, including</p>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {featuredArticle.covers.map((topic) => (
-                  <li key={topic} className="border border-rule bg-paper px-2 py-0.5 text-xs text-ink-soft">
+                  <li key={topic} className="rounded-control border border-rule bg-paper px-2 py-0.5 text-xs text-ink-soft">
                     {topic}
                   </li>
                 ))}

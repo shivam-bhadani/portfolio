@@ -75,7 +75,7 @@ export default function ExperiencePage() {
                 <li key={experience.id} className="border-b border-rule last:border-b-0">
                   <a
                     href={`#${experience.id}`}
-                    className="-mx-2 flex flex-col gap-0.5 px-2 py-2.5 text-ink hover:bg-wash hover:text-ink hover:no-underline"
+                    className="-mx-2 flex flex-col gap-0.5 rounded-control px-2 py-2.5 text-ink hover:bg-wash hover:text-ink hover:no-underline"
                   >
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0 font-medium">{experience.shortName ?? experience.company}</span>

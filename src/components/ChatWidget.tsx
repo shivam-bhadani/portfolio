@@ -185,7 +185,7 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
       {open ? (
         <section
           aria-label="Chat with Shivam's AI assistant"
-          className="flex h-[min(600px,calc(100dvh-112px))] w-[min(380px,calc(100vw-32px))] animate-toast-in flex-col overflow-hidden rounded-[20px] border border-rule bg-paper shadow-float"
+          className="flex h-[min(600px,calc(100dvh-112px))] w-[min(380px,calc(100vw-32px))] animate-toast-in flex-col overflow-hidden rounded-float border border-rule bg-paper shadow-float"
         >
           <header className="flex items-center gap-3 border-b border-rule bg-wash px-4 py-3.5">
             <Avatar size="md" online />
@@ -226,7 +226,7 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
                       key={faq.question}
                       type="button"
                       onClick={() => askFaq(faq)}
-                      className="group/faq flex cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-rule px-3.5 py-2.5 text-left text-sm transition-colors hover:border-control hover:bg-wash"
+                      className="group/faq flex cursor-pointer items-center justify-between gap-3 rounded-card border border-rule px-3.5 py-2.5 text-left text-sm transition-colors hover:border-control hover:bg-wash"
                     >
                       {faq.question}
                       <span aria-hidden="true" className="text-faint transition-transform group-hover/faq:translate-x-0.5 group-hover/faq:text-ink">
@@ -310,7 +310,7 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
       {!open ? (
         <div className="relative">
           {teaser ? (
-            <div className="absolute right-0 bottom-full mb-3 w-max max-w-[min(232px,calc(100vw-32px))] animate-toast-in rounded-[14px] border border-rule bg-paper py-2 pr-7 pl-3 text-sm shadow-float">
+            <div className="absolute right-0 bottom-full mb-3 w-max max-w-[min(232px,calc(100vw-32px))] animate-toast-in rounded-float border border-rule bg-paper py-2 pr-7 pl-3 text-sm shadow-float">
               <button type="button" onClick={openChat} className="cursor-pointer text-left leading-snug">
                 <span className="font-medium">Hi there!</span> Ask me anything about Shivam.
               </button>

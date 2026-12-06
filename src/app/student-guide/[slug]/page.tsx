@@ -112,7 +112,7 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
 
       <div className="mt-6 grid items-start gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         {hasToc ? (
-          <details className="group/toc border border-rule lg:hidden">
+          <details className="group/toc overflow-hidden rounded-card border border-rule lg:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center justify-between bg-wash px-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
               On this page
               <span aria-hidden="true" className="text-muted transition-transform group-open/toc:rotate-180">
@@ -145,7 +145,7 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
             </div>
 
             {related.length > 0 ? (
-              <section aria-labelledby="related-title" className="mt-8 border border-rule text-sm">
+              <section aria-labelledby="related-title" className="mt-8 overflow-hidden rounded-card border border-rule text-sm">
                 <div className="flex h-9 items-center justify-between gap-3 border-b border-rule bg-wash px-3">
                   <h2 id="related-title" className="font-semibold">
                     {relatedTitle}

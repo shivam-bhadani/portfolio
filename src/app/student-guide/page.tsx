@@ -81,7 +81,7 @@ export default function StudentGuidePage() {
               <span
                 aria-hidden="true"
                 className={cx(
-                  "absolute top-0 left-0 flex size-6 items-center justify-center font-mono text-xs font-semibold",
+                  "absolute top-0 left-0 flex size-6 items-center justify-center rounded-control font-mono text-xs font-semibold",
                   index === 0 ? "bg-ink text-paper" : "border border-ink bg-paper text-ink",
                 )}
               >

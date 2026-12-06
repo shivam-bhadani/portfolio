@@ -59,7 +59,7 @@ export function SayHello({ className }: { className?: string }) {
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <MailIcon className="size-4.5 shrink-0 text-ink-soft" />
               <span className="font-semibold">Email</span>
-              <span className="border border-rule bg-paper px-1.5 font-mono text-xs leading-5 font-medium tracking-wide text-muted uppercase">
+              <span className="rounded-control border border-rule bg-paper px-1.5 font-mono text-xs leading-5 font-medium tracking-wide text-muted uppercase">
                 Fastest
               </span>
             </div>
@@ -85,7 +85,7 @@ export function SayHello({ className }: { className?: string }) {
 
           <div>
             <p className="mb-2 text-xs font-medium text-muted">Or message me</p>
-            <ul className="grid gap-px border border-rule bg-rule">
+            <ul className="grid gap-px overflow-hidden rounded-card border border-rule bg-rule">
               {messageChannels.map((channel) => (
                 <li key={channel.name} className="flex bg-paper">
                   <ExternalLink

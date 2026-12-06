@@ -11,7 +11,7 @@ type Style = { variant?: Variant; size?: Size };
 
 export function buttonClass({ variant = "outline", size = "sm" }: Style = {}) {
   return cx(
-    "inline-flex items-center justify-center gap-1.5 border text-sm font-medium whitespace-nowrap cursor-pointer select-none hover:no-underline",
+    "inline-flex items-center justify-center gap-1.5 rounded-control border text-sm font-medium whitespace-nowrap cursor-pointer select-none hover:no-underline",
     "disabled:cursor-not-allowed disabled:border-rule disabled:bg-transparent disabled:text-disabled",
     size === "sm" ? "h-8 px-3" : "h-9 px-4",
     variant === "primary"

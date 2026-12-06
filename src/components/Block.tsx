@@ -9,7 +9,7 @@ type BlockProps = Omit<ComponentPropsWithoutRef<"section">, "title"> & {
 export function Block({ title, meta, className, children, ...props }: BlockProps) {
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className={cx("min-w-0 border border-rule", className)} {...props}>
+    <section aria-labelledby={headingId} className={cx("min-w-0 overflow-hidden rounded-card border border-rule", className)} {...props}>
       <div className="flex h-9 items-center justify-between gap-3 border-b border-rule bg-wash px-3">
         <h2 id={headingId} className="m-0 truncate text-sm font-semibold">
           {title}
