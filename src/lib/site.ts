@@ -5,6 +5,8 @@ export const site = {
   email: "shivambhadani28@gmail.com",
   medium: "https://medium.com/@shivambhadani_",
   github: "https://github.com/shivam-bhadani",
+  sponsors: "https://github.com/sponsors/shivam-bhadani",
+  upi: "shivambhadani@slc",
   linkedin: "https://www.linkedin.com/in/shivambhadani/",
   x: "https://x.com/shivambhadani_",
   instagram: "https://www.instagram.com/shivambhadani_/",
