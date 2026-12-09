@@ -12,7 +12,7 @@ const maxTurns = 8;
 const teaserKey = "chat-teaser-dismissed";
 
 function Linkified({ text }: { text: string }) {
-  return text.split(/(https?:\/\/[^\s)]+)/g).map((part, index) =>
+  return text.split(/(https?:\/\/[^\s)]*[^\s).,;:!?'"])/g).map((part, index) =>
     /^https?:\/\//.test(part) ? (
       <a key={index} href={part} target="_blank" rel="noopener noreferrer" className="break-all text-link underline">
         {part}
