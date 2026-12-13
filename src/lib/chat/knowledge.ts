@@ -2,7 +2,7 @@ import { areas } from "@/data/areas";
 import { contestResults, ratings } from "@/data/competitive";
 import { experiences } from "@/data/experiences";
 import { formatMonth } from "@/lib/dates";
-import { getAllPosts } from "@/lib/posts";
+import posts from "@/generated/posts.json";
 import { site } from "@/lib/site";
 
 function plain(text: string) {
@@ -22,7 +22,7 @@ function experienceSection() {
 }
 
 function guideSection() {
-  return getAllPosts().map(
+  return posts.map(
     (post) => `- [${post.title}](${new URL(`/student-guide/${post.slug}`, site.url)}) (${post.topic}): ${post.description}`,
   );
 }
