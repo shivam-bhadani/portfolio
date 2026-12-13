@@ -1,27 +1,17 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { systemPrompt } from "@/lib/chat/knowledge";
 import { complete, type ChatMessage } from "@/lib/chat/providers";
 
 const maxMessages = 8;
 const maxLength = 500;
 const maxReplyLength = 2000;
-const windowMs = 10 * 60 * 1000;
-const maxPerWindow = 10;
 const maxCacheEntries = 200;
 
-const hits = new Map<string, number[]>();
 const answers = new Map<string, string>();
 
-function limited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((time) => now - time < windowMs);
-  if (recent.length >= maxPerWindow) {
-    hits.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return false;
+async function limited(ip: string) {
+  const { success } = await getCloudflareContext().env.CHAT_LIMITER.limit({ key: ip });
+  return !success;
 }
 
 function parse(body: unknown): ChatMessage[] | undefined {
@@ -58,8 +48,11 @@ function text(body: string | ReadableStream<Uint8Array>, status = 200) {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
-  if (limited(ip)) return text("You've asked a lot of questions. Try again in a few minutes.", 429);
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    "unknown";
+  if (await limited(ip)) return text("You've asked a lot of questions. Try again in a minute.", 429);
 
   let messages: ChatMessage[] | undefined;
   try {

@@ -4,15 +4,11 @@ import { ogContentType, ogSize, renderOg } from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = ogContentType;
+export const alt = "Student guide post by Shivam Bhadani";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
-}
-
-export async function generateImageMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const post = getPost(slug);
-  return [{ id: "card", alt: post ? `${post.title}, a student guide post` : "Student guide post", size, contentType }];
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
