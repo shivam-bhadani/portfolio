@@ -55,8 +55,7 @@ export default function ExperiencePage() {
   return (
     <PageShell current="experience">
       <div className="border-b border-rule pb-9">
-        <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">Experience</p>
-        <h1 className="mt-2 max-w-[32ch] text-2xl font-semibold">From intern to SDE 2 at Zomato.</h1>
+        <h1 className="max-w-[32ch] text-2xl font-semibold">From intern to SDE 2 at Zomato.</h1>
         <p className="mt-5 max-w-prose text-md">
           Engineering work across food delivery, fintech, e-commerce and developer tools.
         </p>

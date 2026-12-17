@@ -57,8 +57,7 @@ export default function ContactPage() {
     <PageShell current="contact">
       <div className="flex flex-wrap items-start gap-x-12 gap-y-8 border-b border-rule pb-9">
         <div className="min-w-0 flex-[999_1_560px]">
-          <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">Contact · Hiring</p>
-          <h1 className="mt-2 max-w-[32ch] text-2xl font-semibold">Hiring? I’d like to hear about it.</h1>
+          <h1 className="max-w-[32ch] text-2xl font-semibold">Hiring? I’d like to hear about it.</h1>
           <p className="mt-5 max-w-prose text-md">
             I’m a Software Development Engineer 2 at Zomato, working across backend, frontend, infrastructure and AI.
             If you’re hiring for a role where that range helps, reach me by email, on LinkedIn or on X.

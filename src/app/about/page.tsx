@@ -67,8 +67,7 @@ export default function AboutPage() {
     <PageShell current="about">
       <div className="flex flex-wrap items-start gap-x-12 gap-y-8 border-b border-rule pb-9">
         <div className="min-w-0 flex-[999_1_560px]">
-          <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">About</p>
-          <h1 className="mt-2 max-w-[28ch] text-2xl font-semibold">
+          <h1 className="max-w-[28ch] text-2xl font-semibold">
             A generalist engineer who works wherever the problem is.
           </h1>
           <div className="mt-5 flex max-w-prose flex-col gap-3 text-md">

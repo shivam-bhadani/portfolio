@@ -39,8 +39,7 @@ export default function StudentGuidePage() {
     <PageShell current="guide">
       <div className="flex flex-wrap items-start gap-x-12 gap-y-8 border-b border-rule pb-9">
         <div className="min-w-0 flex-[999_1_560px]">
-          <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">Student guide</p>
-          <h1 className="mt-2 max-w-[32ch] text-2xl font-semibold">
+          <h1 className="max-w-[32ch] text-2xl font-semibold">
             Placement prep and engineering basics, without learning them the hard way.
           </h1>
           <p className="mt-5 max-w-prose text-md">
@@ -110,8 +109,7 @@ export default function StudentGuidePage() {
       </Notice>
 
       <p className="mt-6 text-sm text-muted">
-        The guide is free, and always will be. If it helped, you can <Link href="/support">buy me a coffee</Link>{" "}
-        <span aria-hidden="true">☕</span>
+        The guide is free, and always will be. If it helped, you can <Link href="/support">buy me a coffee</Link>.
       </p>
     </PageShell>
   );

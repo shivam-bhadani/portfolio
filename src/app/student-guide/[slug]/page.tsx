@@ -145,8 +145,7 @@ export default async function PostPage({ params }: PageProps<"/student-guide/[sl
             </div>
 
             <p className="mt-4 text-sm text-muted">
-              Found this useful? You can <Link href="/support">buy me a coffee</Link>{" "}
-              <span aria-hidden="true">☕</span>
+              Found this useful? You can <Link href="/support">buy me a coffee</Link>.
             </p>
 
             {related.length > 0 ? (
