@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { experiences } from "@/data/experiences";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import { CopyButton } from "./CopyButton";
 import { ExternalLink } from "./ExternalLink";
+import { LocalTime } from "./LocalTime";
 import { MailIcon } from "./MailIcon";
 import { SectionHeading } from "./SectionHeading";
 import { SocialIcon, type SocialName } from "./SocialIcons";
@@ -12,43 +14,45 @@ const messageChannels: Array<{ name: SocialName; action: string; handle: string;
   { name: "x", action: "DM on X", handle: "@shivambhadani_", href: site.x },
 ];
 
-const talkAbout: Array<{ title: string; body: string }> = [
-  { title: "Roles", body: "Engineering roles, and the team and problem behind them." },
-  { title: "Systems", body: "Scaling, reliability and cost, from backend to infrastructure." },
-  { title: "AI", body: "Building AI features that hold up in production." },
-];
-
 export function SayHello({ className }: { className?: string }) {
   return (
     <section aria-labelledby="contact-title" className={className}>
       <SectionHeading
         id="contact-title"
         title="Say hello"
-        meta="Email is the fastest way to reach me."
+        meta="Email is the quickest way to reach me."
         action={
           <Link href="/contact">
-            Every way to reach me <span aria-hidden="true">→</span>
+            Other ways to reach me <span aria-hidden="true">→</span>
           </Link>
         }
       />
       <div className="grid border-t border-b border-t-ink border-b-rule lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <div className="flex min-w-0 flex-col py-5 lg:pr-8">
-          <p className="max-w-prose text-lg">Let’s talk about the problem you’re solving.</p>
-          <p className="mt-2 max-w-prose text-md text-muted">
-            I’m always happy to talk engineering: a role you’re hiring for, a system that has to scale, or an idea you
-            want a second opinion on. A few lines of context help me reply well.
+        <div className="flex min-w-0 flex-col pt-6 pb-5 lg:pr-12">
+          <p className="max-w-[28ch] text-xl font-semibold text-balance">
+            Hiring, or building something hard? Let’s talk.
           </p>
-          <ol className="mt-6 grid border-t border-rule sm:grid-cols-3">
-            {talkAbout.map((item) => (
-              <li
-                key={item.title}
-                className="flex flex-col gap-1 border-b border-rule py-4 last:border-b-0 last:pb-0 sm:border-b-0 sm:pr-5 sm:pb-0 sm:not-first:border-l sm:not-first:pl-5"
-              >
-                <h3 className="font-semibold">{item.title}</h3>
-                <p className="text-sm text-muted">{item.body}</p>
-              </li>
-            ))}
-          </ol>
+          <p className="mt-4 max-w-[56ch] text-md text-muted">
+            I’m looking for my next role. If your team is hiring, I’d love to hear about it. I’m also happy to help if
+            you’re working on a system that needs to scale, or if you want a second opinion on an idea. You don’t need
+            to write much. A few lines is enough.
+          </p>
+          <dl className="mt-8 grid grid-cols-3 gap-x-4 border-t border-rule pt-4 sm:gap-x-6 lg:mt-auto">
+            <div>
+              <dt className="text-xs text-muted">Currently</dt>
+              <dd className="mt-0.5 text-sm font-medium">SDE 2 at {experiences[0].company}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted">Local time</dt>
+              <dd className="mt-0.5 text-sm font-medium">
+                <LocalTime timeZone="Asia/Kolkata" fallback="IST" />
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted">Open to</dt>
+              <dd className="mt-0.5 text-sm font-medium">New roles</dd>
+            </div>
+          </dl>
         </div>
 
         <div className="flex min-w-0 flex-col gap-5 border-t border-rule bg-wash p-5 lg:border-t-0">
