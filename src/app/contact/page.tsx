@@ -36,10 +36,17 @@ const messageChannels: Array<{ name: SocialName; action: string; handle: string;
 ];
 
 const firstMessage: Array<{ title: string; body: string }> = [
-  { title: "Role and level", body: "The title, the level, and the team it sits in." },
-  { title: "The problem", body: "What the team is building, and where I’d fit in." },
-  { title: "Location and timeline", body: "Office, hybrid or remote, and when you’re hoping to fill it." },
+  { title: "The role", body: "The title, the level, and which team it’s in." },
+  { title: "The work", body: "What the team is building, and where I would fit in." },
+  { title: "Location and timing", body: "Office, hybrid or remote, and when you want someone to start." },
 ];
+
+const draftHref = `mailto:${site.email}?${new URLSearchParams({
+  subject: "Role at ",
+  body: "Hi Shivam,\n\nThe role:\nThe work:\nLocation and timing:\n\n",
+})
+  .toString()
+  .replace(/\+/g, "%20")}`;
 
 const elsewhere: Array<{ name: SocialName; label: string; handle: string; href: string; purpose: string }> = [
   { name: "github", label: "GitHub", handle: "shivam-bhadani", href: site.github, purpose: "Code and side projects." },
@@ -134,25 +141,48 @@ export default function ContactPage() {
       </div>
 
       <section aria-labelledby="message-title" className="mt-9">
-        <SectionHeading
-          id="message-title"
-          title="What helps in a first message"
-          meta="A little context gets a faster, better reply."
-        />
-        <ol className="grid border-t border-ink sm:grid-cols-3">
-          {firstMessage.map((item, index) => (
-            <li
-              key={item.title}
-              className="flex flex-col gap-1.5 border-b border-rule py-4 sm:border-b-0 sm:pr-5 sm:not-first:border-l sm:not-first:pl-5"
-            >
-              <span aria-hidden="true" className="font-mono text-xs text-muted">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-md font-semibold">{item.title}</h3>
-              <p className="text-sm text-muted">{item.body}</p>
-            </li>
-          ))}
-        </ol>
+        <SectionHeading id="message-title" title="Your first message" />
+        <div className="grid border-t border-b border-t-ink border-b-rule lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="flex min-w-0 flex-col pt-6 pb-5 lg:pr-12">
+            <p className="text-xl font-semibold">You don’t need to write a long email.</p>
+            <p className="mt-3 max-w-[56ch] text-md text-muted">
+              A few lines is enough. If you’re hiring, these three things help me give you a clear answer quickly.
+            </p>
+            <dl className="mt-6 border-t border-rule">
+              {firstMessage.map((item) => (
+                <div
+                  key={item.title}
+                  className="grid gap-x-6 gap-y-0.5 border-b border-rule py-3.5 last:border-b-0 last:pb-0 sm:grid-cols-[11rem_minmax(0,1fr)]"
+                >
+                  <dt className="font-semibold">{item.title}</dt>
+                  <dd className="text-muted">{item.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-4 border-t border-rule bg-wash p-5 lg:border-t-0">
+            <p className="text-xs font-medium text-muted">For example</p>
+            <figure className="rounded-card border border-rule bg-paper p-4 text-sm">
+              <p className="text-muted">
+                Subject: <span className="text-ink">Backend role at Acme</span>
+              </p>
+              <blockquote className="mt-3 flex flex-col gap-2 border-t border-rule pt-3">
+                <p>Hi Shivam,</p>
+                <p>
+                  I’m hiring a backend engineer (SDE 2) for our payments team. We’re building a new refunds service, and
+                  you would own it from the start.
+                </p>
+                <p>The role is remote, and we’d like someone to start in March. Are you free for a call this week?</p>
+              </blockquote>
+            </figure>
+            <div className="mt-auto">
+              <ButtonLink href={draftHref} variant="primary" size="md">
+                Start an email
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="elsewhere-title" className="mt-10">
