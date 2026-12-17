@@ -37,7 +37,7 @@ function BotFace({ className }: { className?: string }) {
   );
 }
 
-function Avatar({ size, online = false }: { size: "sm" | "md" | "lg"; online?: boolean }) {
+function Avatar({ size }: { size: "sm" | "md" | "lg" }) {
   return (
     <span
       className={cx(
@@ -48,14 +48,6 @@ function Avatar({ size, online = false }: { size: "sm" | "md" | "lg"; online?: b
       )}
     >
       <BotFace className={cx(size === "sm" ? "size-4.5" : size === "md" ? "size-6" : "size-7 sm:size-8")} />
-      {online ? (
-        <span
-          className={cx(
-            "absolute right-0 bottom-0 rounded-full bg-pass ring-2 ring-paper",
-            size === "lg" ? "size-3 sm:size-3.5" : "size-2.5",
-          )}
-        />
-      ) : null}
     </span>
   );
 }
@@ -213,13 +205,10 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
           className="flex h-[min(600px,calc(100dvh-112px))] w-[min(380px,calc(100vw-32px))] animate-toast-in flex-col overflow-hidden rounded-float border border-rule bg-paper shadow-float"
         >
           <header className="flex items-center gap-3 border-b border-rule bg-wash px-4 py-3.5">
-            <Avatar size="md" online />
+            <Avatar size="md" />
             <div className="min-w-0 flex-1">
               <p className="text-base font-semibold">Shivam’s AI assistant</p>
-              <p className="flex items-center gap-1.5 text-xs text-muted">
-                <span className="size-1.5 rounded-full bg-pass" />
-                Online · answers from this site
-              </p>
+              <p className="text-xs text-muted">Answers from this site</p>
             </div>
             <button
               type="button"
@@ -361,7 +350,7 @@ export function ChatWidget({ faqs }: { faqs: Faq[] }) {
             className="group/bot relative cursor-pointer rounded-full shadow-float transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             <span className="sr-only">Open chat with Shivam’s AI assistant</span>
-            <Avatar size="lg" online />
+            <Avatar size="lg" />
           </button>
         </div>
       ) : null}

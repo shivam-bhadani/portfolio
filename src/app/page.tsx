@@ -93,10 +93,7 @@ export default function Home() {
       />
       <section className="flex flex-wrap items-start gap-x-12 gap-y-8 border-b border-rule pb-9">
         <div className="min-w-0 flex-[999_1_560px]">
-          <p className="font-mono text-xs font-medium tracking-wide text-muted uppercase">
-            Software engineer · Zomato
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold">{site.name}</h1>
+          <h1 className="text-2xl font-semibold">{site.name}</h1>
           <p className="mt-4 max-w-[46ch] text-lg">
             A software engineer at Zomato, working across backend, frontend, infrastructure and AI.
           </p>
@@ -153,9 +150,6 @@ export default function Home() {
                 index === areas.length - 1 && "sm:col-span-2 lg:col-span-1",
               )}
             >
-              <span aria-hidden="true" className="font-mono text-xs text-muted">
-                {String(index + 1).padStart(2, "0")}
-              </span>
               <h3 className="text-md font-semibold">{area.area}</h3>
               <ul className="flex flex-col gap-1 text-sm text-muted">
                 {area.focus.slice(0, 3).map((item) => (
@@ -265,7 +259,7 @@ export default function Home() {
           action={
             <span className="flex flex-wrap items-baseline gap-x-4">
               <Link href="/support" className="text-muted hover:text-ink">
-                Buy me a coffee <span aria-hidden="true">☕</span>
+                Buy me a coffee
               </Link>
               <ExternalLink href={site.medium}>
                 All on Medium <span aria-hidden="true">↗</span>
@@ -275,20 +269,14 @@ export default function Home() {
         />
         <div className="grid border-t border-b border-t-ink border-b-rule lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <article className="flex flex-col gap-2.5 border-b border-rule bg-wash p-5 lg:border-b-0">
-            <p className="font-mono text-xs text-muted">Start here · {featuredArticle.topic}</p>
+            <p className="text-xs text-muted">Start here · {featuredArticle.topic}</p>
             <h3 className="text-lg font-semibold">
               <ExternalLink href={featuredArticle.url}>{featuredArticle.title}</ExternalLink>
             </h3>
             <p className="text-sm text-muted">{featuredArticle.summary}</p>
             <div className="mt-2">
               <p className="text-xs font-medium text-muted">Covers {featuredArticle.sections} sections, including</p>
-              <ul className="mt-2 flex flex-wrap gap-1.5">
-                {featuredArticle.covers.map((topic) => (
-                  <li key={topic} className="rounded-control border border-rule bg-paper px-2 py-0.5 text-xs text-ink-soft">
-                    {topic}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-1 text-sm text-ink-soft">{featuredArticle.covers.join(" · ")}</p>
             </div>
             <div className="mt-3 lg:mt-auto lg:pt-3">
               <ButtonLink href={featuredArticle.url} variant="primary">
@@ -299,7 +287,7 @@ export default function Home() {
           <ul className="flex flex-col lg:pl-6">
             {articles.map((article) => (
               <li key={article.url} className="flex flex-col justify-center border-b border-rule py-3 last:border-b-0 lg:flex-1 lg:py-5">
-                <p className="font-mono text-xs text-muted">{article.topic}</p>
+                <p className="text-xs text-muted">{article.topic}</p>
                 <ExternalLink href={article.url} className="mt-0.5 inline-block font-medium">
                   {article.title} <span aria-hidden="true">↗</span>
                 </ExternalLink>

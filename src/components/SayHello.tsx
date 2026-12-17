@@ -39,14 +39,11 @@ export function SayHello({ className }: { className?: string }) {
             want a second opinion on. A few lines of context help me reply well.
           </p>
           <ol className="mt-6 grid border-t border-rule sm:grid-cols-3">
-            {talkAbout.map((item, index) => (
+            {talkAbout.map((item) => (
               <li
                 key={item.title}
                 className="flex flex-col gap-1 border-b border-rule py-4 last:border-b-0 last:pb-0 sm:border-b-0 sm:pr-5 sm:pb-0 sm:not-first:border-l sm:not-first:pl-5"
               >
-                <span aria-hidden="true" className="font-mono text-xs text-muted">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <h3 className="font-semibold">{item.title}</h3>
                 <p className="text-sm text-muted">{item.body}</p>
               </li>
@@ -59,9 +56,6 @@ export function SayHello({ className }: { className?: string }) {
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <MailIcon className="size-4.5 shrink-0 text-ink-soft" />
               <span className="font-semibold">Email</span>
-              <span className="rounded-control border border-rule bg-paper px-1.5 font-mono text-xs leading-5 font-medium tracking-wide text-muted uppercase">
-                Fastest
-              </span>
             </div>
             <a
               href={`mailto:${site.email}`}
