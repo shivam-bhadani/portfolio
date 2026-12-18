@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { BrandMark } from "@/components/BrandMark";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -17,6 +18,7 @@ const ink = "#1b1b1b";
 const muted = "#5f5f5f";
 const rule = "#e4e4e4";
 const paper = "#ffffff";
+const brand = "#1f4fd1";
 
 type OgCard = {
   label: string;
@@ -47,12 +49,15 @@ export function renderOg({ label, kicker, title, titleSize, subtitle, footerLeft
           style={{
             display: "flex",
             justifyContent: "space-between",
-            alignItems: "baseline",
+            alignItems: "center",
             paddingBottom: 24,
             borderBottom: `2px solid ${ink}`,
           }}
         >
-          <span style={{ fontFamily: "Plex Mono", fontSize: 32, fontWeight: 600 }}>shivam</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <BrandMark color={brand} height={34} />
+            <span style={{ fontFamily: "Plex Mono", fontSize: 32, fontWeight: 600 }}>shivam</span>
+          </div>
           <span style={{ fontSize: 24, color: muted }}>{label}</span>
         </div>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
