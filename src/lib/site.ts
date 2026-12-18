@@ -3,6 +3,7 @@ export const site = {
   url: "https://www.shivambhadani.com",
   location: "Gurugram, India",
   email: "shivambhadani28@gmail.com",
+  booking: "https://cal.com/shivambhadani/30min",
   medium: "https://medium.com/@shivambhadani_",
   github: "https://github.com/shivam-bhadani",
   sponsors: "https://github.com/sponsors/shivam-bhadani",

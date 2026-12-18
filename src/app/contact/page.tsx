@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Block } from "@/components/Block";
 import { ButtonLink } from "@/components/Button";
+import { CalendarIcon } from "@/components/CalendarIcon";
 import { CopyButton } from "@/components/CopyButton";
 import { ExternalLink } from "@/components/ExternalLink";
 import { FactList, type Fact } from "@/components/FactList";
@@ -17,7 +18,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Hiring? Reach Shivam Bhadani, Software Development Engineer 2 at Zomato and IIT Kanpur graduate, by email, LinkedIn or X.",
+    "Hiring? Reach Shivam Bhadani, Software Development Engineer 2 at Zomato and IIT Kanpur graduate, by email, a call, LinkedIn or X.",
   alternates: { canonical: "/contact" },
 };
 
@@ -67,10 +68,10 @@ export default function ContactPage() {
           <h1 className="max-w-[32ch] text-2xl font-semibold">Hiring? I’d like to hear about it.</h1>
           <p className="mt-5 max-w-prose text-md">
             I’m a Software Development Engineer 2 at Zomato, working across backend, frontend, infrastructure and AI.
-            If you’re hiring for a role where that range helps, reach me by email, on LinkedIn or on X.
+            If you’re hiring for a role where that range helps, email me, book a call, or message me on LinkedIn or X.
           </p>
 
-          <Block title="Reach me for hiring" meta="Email, LinkedIn or X" className="mt-7">
+          <Block title="Reach me for hiring" meta="Email, call, LinkedIn or X" className="mt-7">
             <div className="flex flex-col gap-3 p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <MailIcon className="size-4.5 shrink-0 text-ink-soft" />
@@ -98,6 +99,22 @@ export default function ContactPage() {
                 />
               </div>
             </div>
+            <ExternalLink
+              href={site.booking}
+              className="group/tile flex w-full items-center gap-3 border-t border-rule px-4 py-3.5 text-ink hover:bg-wash hover:text-ink hover:no-underline sm:px-5"
+            >
+              <CalendarIcon className="size-5 shrink-0 text-ink-soft" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-semibold">Book a 30-minute call</span>
+                <span className="text-sm text-muted">Pick a time that works for you on Cal.com</span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-muted transition-transform group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 group-hover/tile:text-ink"
+              >
+                ↗
+              </span>
+            </ExternalLink>
             <ul className="grid gap-px border-t border-rule bg-rule sm:grid-cols-2">
               {messageChannels.map((channel) => (
                 <li key={channel.name} className="flex bg-paper">
