@@ -182,15 +182,15 @@ export default function ContactPage() {
             <p className="text-xs font-medium text-muted">For example</p>
             <figure className="rounded-card border border-rule bg-paper p-4 text-sm">
               <p className="text-muted">
-                Subject: <span className="text-ink">Backend role at Acme</span>
+                Subject: <span className="text-ink">Software engineer role at Anthropic</span>
               </p>
               <blockquote className="mt-3 flex flex-col gap-2 border-t border-rule pt-3">
                 <p>Hi Shivam,</p>
                 <p>
-                  I’m hiring a backend engineer (SDE 2) for our payments team. We’re building a new refunds service, and
-                  you would own it from the start.
+                  I’m hiring a software engineer for the Claude Code team at Anthropic. You would build the tools that
+                  developers use to write code with Claude.
                 </p>
-                <p>The role is remote, and we’d like someone to start in March. Are you free for a call this week?</p>
+                <p>We’d like someone to start in March. Are you free for a call this week?</p>
               </blockquote>
             </figure>
             <div className="mt-auto">
