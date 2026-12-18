@@ -12,11 +12,8 @@ export function faqs(): Faq[] {
       answer: `${site.name} is a ${current.roles[0].title} at ${current.company}, working across backend, frontend, infrastructure and AI. Recent work there includes ${current.summary.charAt(0).toLowerCase()}${current.summary.slice(1)}`,
     },
     {
-      question: "Where has Shivam worked before?",
-      answer: `Before ${current.company}, ${site.name} worked at ${experiences
-        .slice(1)
-        .map((experience) => experience.company)
-        .join(", ")}. Details: ${new URL("/experience", site.url)}`,
+      question: "What are Shivam's skills?",
+      answer: `${site.name} is a generalist engineer, not tied to one stack. He works across backend, frontend, infrastructure, algorithms and AI: things like distributed systems, frontend performance, observability and LLM apps. More: ${new URL("/about", site.url)}`,
     },
     {
       question: "Competitive programming?",
